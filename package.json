@@ -4,11 +4,10 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve --port 8123",
-    "cms": "decap-server"
+    "cms": "npx decap-server"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "decap-server": "^3.11.6",
     "markdown-it": "^15.0.3"
   },
   "type": "module"
