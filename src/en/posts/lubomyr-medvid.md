@@ -9,6 +9,8 @@ cover: /images/medvid/hero.jpg
 excerpt: A person before whom their whole life flashes by, every recurring situation. The open figure seems to separate all these roles from itself.
 description: "Notes from a Lubomyr Medvid exhibition: disproportions, spears, targets and the conflict between “being understood” and “being a nonconformist”."
 ---
+*The retrospective [“Krok, Kros, O-Klyk”](https://zaxid.net/u_palatsi_mistetstv_vidkrilas_retrospektivna_vistavka_lyubomira_medvidya_n1641119) (in Ukrainian) at the Lviv Palace of Arts, 19 July 2026.*
+
 A person before whom their whole life flashes by, every recurring situation. The open figure seems to separate all these roles from itself. It steps forward, trusting the transcendent, down a corridor refracted by its own choices.
 
 {% photo "/images/medvid/hero.jpg", "", "wide" %}
