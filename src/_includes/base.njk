@@ -35,11 +35,11 @@
 
     <footer>
       <span>© {{ site.year }} Medici Says · <a href="{{ site.telegram }}" target="_blank" rel="noopener">Читати блог у Telegram</a></span>
-      <span class="social-icons">
+      <nav class="social-links" aria-label="Соцмережі">
         {%- for s in site.social %}
-        <a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %} aria-label="{{ s.label }}" title="{{ s.label }}">{{ social.icon(s.icon) }}</a>
+        <a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>{{ social.icon(s.icon) }}{{ s.label }}</a>
         {%- endfor %}
-      </span>
+      </nav>
     </footer>
   </div>
 </body>

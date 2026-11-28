@@ -9,16 +9,11 @@ layout: base.njk
 
     {% if show_contacts %}
     <h2>Про мене</h2>
-    <ul class="contacts">
+    <nav class="social-links social-links--large" aria-label="Контакти">
       {%- for s in site.social %}
-      <li><a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>
-        <span class="contacts-ico">{{ social.icon(s.icon) }}</span>
-        <span class="contacts-label">{{ s.label }}</span>
-        <span class="contacts-handle">{{ s.handle }}</span>
-        <span class="contacts-arrow" aria-hidden="true">↗</span>
-      </a></li>
+      <a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>{{ social.icon(s.icon) }}{{ s.label }}</a>
       {%- endfor %}
-    </ul>
+    </nav>
     {% endif %}
   </div>
 </article>
