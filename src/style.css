@@ -165,3 +165,7 @@ img, video, iframe { max-width: 100%; display: block; }
   .body { font-size: 18px; }
   .body blockquote { font-size: 22px; }
 }
+
+/* Перемикач мови */
+.site-nav .lang-switch { padding: 3px 8px; border: 1px solid var(--ink); font-size: 12px; letter-spacing: .06em; }
+.site-nav .lang-switch:hover { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }

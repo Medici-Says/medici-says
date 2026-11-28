@@ -1,0 +1,33 @@
+---
+layout: base.njk
+isHome: true
+translationKey: home
+---
+{%- set T = t[lang] -%}
+{%- set list = collections.postsEn if lang == 'en' else collections.posts -%}
+<section class="intro">
+  <h1>{{ T.introTitle }}</h1>
+  <p>{{ T.introText }}</p>
+</section>
+
+{%- set lead = list[0] %}
+{%- if lead %}
+<a class="lead-story" href="{{ lead.url }}">
+  <div class="img">{% if lead.data.cover %}<img src="{{ lead.data.cover }}" alt="">{% endif %}</div>
+  <div>
+    <div class="kicker">{% if lead.data.category %}<span class="cat">{{ lead.data.category }}</span>{% endif %}<span>{{ lead.date | monthYear(lang) }}</span></div>
+    <h2>{{ lead.data.title }}</h2>
+    {% if lead.data.excerpt %}<p class="excerpt">{{ lead.data.excerpt }}</p>{% endif %}
+    <span class="read-more">{{ T.read }}</span>
+  </div>
+</a>
+{%- endif %}
+
+{%- if list.length > 1 %}
+<div class="section-label"><span>{{ T.allTexts }}</span><span>{{ list.length }}</span></div>
+<div class="stories">
+  {%- for post in list %}{% if not loop.first %}
+  {% include "story.njk" %}
+  {%- endif %}{% endfor %}
+</div>
+{%- endif %}

@@ -59,6 +59,52 @@ collections:
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
         editor_components: [photo, gallery, columns, video, callout]
 
+  - name: posts_en
+    label: Статті (English)
+    label_singular: статтю англійською
+    folder: src/en/posts
+    extension: md
+    create: true
+    slug: "{{fields.slug}}"
+    preview_path: "en/{{fields.slug}}/"
+    sortable_fields: ["date", "title"]
+    summary: "{{title}} · {{date | date('MM.YYYY')}}{{draft | ternary(' · ЧЕРНЕТКА', '')}}"
+    fields:
+      - { name: draft, label: "Чернетка (не показувати на сайті)", widget: boolean, default: true, required: false }
+      - name: translationKey
+        label: Переклад статті…
+        hint: "Адреса української версії, напр. shevchenko-zag — тоді перемикач УКР/EN вестиме між ними."
+        widget: relation
+        collection: posts
+        search_fields: [title, slug]
+        value_field: slug
+        display_fields: [title]
+        required: false
+      - { name: title, label: Title, widget: string }
+      - name: slug
+        label: Адреса сторінки (англійською)
+        hint: "Латиницею через дефіс, напр. shevchenko-at-zag. Стане адресою medicisays…/en/shevchenko-at-zag/"
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Лише малі латинські літери, цифри й дефіси"]
+      - { name: date, label: Дата, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - name: category
+        label: Рубрика
+        widget: select
+        options: [Review, Reportage, Essay, Conversation, Notes]
+        default: Review
+      - { name: cover, label: Обкладинка, widget: image, required: false }
+      - { name: show_cover, label: Показувати обкладинку вгорі статті, widget: boolean, default: false, required: false }
+      - { name: lead, label: Lead (підзаголовок), widget: text, required: false }
+      - { name: excerpt, label: Excerpt (опис для головної), widget: text, required: false }
+      - { name: credit, label: "Credit (напр. «Photos — my film»)", widget: string, required: false }
+      - { name: description, label: Description (для Google), widget: text, required: false }
+      - name: body
+        label: Text
+        widget: markdown
+        modes: [rich_text, raw]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [photo, gallery, columns, video, callout]
+
   - name: pages
     label: Сторінки
     files:
@@ -68,11 +114,28 @@ collections:
         fields:
           - { name: layout, widget: hidden, default: page.njk }
           - { name: permalink, widget: hidden, default: /about/ }
+          - { name: translationKey, widget: hidden, default: about }
           - { name: show_contacts, widget: hidden, default: true }
           - { name: title, label: Заголовок, widget: string }
           - { name: description, label: Опис для Google, widget: text, required: false }
           - name: body
             label: Текст
+            widget: markdown
+            modes: [rich_text, raw]
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list]
+            editor_components: [photo, gallery, columns, video, callout]
+      - name: about_en
+        label: About (English)
+        file: src/en/about.md
+        fields:
+          - { name: layout, widget: hidden, default: page.njk }
+          - { name: permalink, widget: hidden, default: /en/about/ }
+          - { name: translationKey, widget: hidden, default: about }
+          - { name: show_contacts, widget: hidden, default: true }
+          - { name: title, label: Title, widget: string }
+          - { name: description, label: Description (для Google), widget: text, required: false }
+          - name: body
+            label: Text
             widget: markdown
             modes: [rich_text, raw]
             buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list]

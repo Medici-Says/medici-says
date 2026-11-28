@@ -1,17 +1,25 @@
 {%- import "social.njk" as social -%}
+{%- set T = t[lang] -%}
+{%- set alt = collections.all | altUrl(translationKey, lang) -%}
+{%- set altHref = alt or t[T.otherLang].home -%}
 <!doctype html>
-<html lang="uk">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title and not isHome %}{{ title }} — {% endif %}{{ site.name }}{% if isHome %} — {{ site.tagline }}{% endif %}</title>
-  <meta name="description" content="{{ description or excerpt or site.description }}">
+  <title>{% if title and not isHome %}{{ title }} — {% endif %}{{ site.name }}{% if isHome %} — {{ T.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ description or excerpt or T.description }}">
   <meta property="og:title" content="{{ title or site.name }}">
-  <meta property="og:description" content="{{ description or excerpt or site.description }}">
+  <meta property="og:description" content="{{ description or excerpt or T.description }}">
   <meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
+  <meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'uk_UA' }}">
   <meta property="og:image" content="{{ site.url }}{{ cover or '/images/logo-original.jpg' }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url }}">
+  {%- if alt %}
+  <link rel="alternate" hreflang="{{ T.otherLang }}" href="{{ site.url }}{{ alt }}">
+  {%- endif %}
   <link rel="icon" type="image/png" href="/images/favicon-dark.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="/images/favicon-light.png" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="/images/favicon-dark.png">
@@ -24,11 +32,12 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Medici Says — на головну"><img src="/images/logo.png" alt="medici"><span class="says">says</span></a>
+      <a class="brand" href="{{ T.home }}" aria-label="Medici Says"><img src="/images/logo.png" alt="medici"><span class="says">says</span></a>
       <nav class="site-nav">
-        <a href="/"{% if isHome %} aria-current="page"{% endif %}>Тексти</a>
-        <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>Про блог</a>
+        <a href="{{ T.home }}"{% if isHome %} aria-current="page"{% endif %}>{{ T.navTexts }}</a>
+        <a href="{{ T.about }}"{% if page.url == T.about %} aria-current="page"{% endif %}>{{ T.navAbout }}</a>
         <a href="{{ site.telegram }}" target="_blank" rel="noopener">Telegram</a>
+        <a class="lang-switch" href="{{ altHref }}" hreflang="{{ T.otherLang }}" lang="{{ T.otherLang }}" title="{{ T.otherTitle }}">{{ T.otherLabel }}</a>
       </nav>
     </div>
   </header>
@@ -40,26 +49,27 @@
   <footer class="site-footer">
     <div class="wrap">
       <div>
-        <a class="brand" href="/"><img src="/images/logo.png" alt="medici"></a>
-        <p>Персональні тексти про виставки, фестивалі й мистецтво.</p>
-        <a class="tg" href="{{ site.telegram }}" target="_blank" rel="noopener">Читати блог у Telegram</a>
+        <a class="brand" href="{{ T.home }}"><img src="/images/logo.png" alt="medici"></a>
+        <p>{{ T.footerAbout }}</p>
+        <a class="tg" href="{{ site.telegram }}" target="_blank" rel="noopener">{{ T.footerTelegram }}</a>
       </div>
       <div>
-        <h4>Розділи</h4>
+        <h4>{{ T.footerSections }}</h4>
         <ul>
-          <li><a href="/">Тексти</a></li>
-          <li><a href="/about/">Про блог</a></li>
+          <li><a href="{{ T.home }}">{{ T.navTexts }}</a></li>
+          <li><a href="{{ T.about }}">{{ T.navAbout }}</a></li>
+          <li><a href="{{ altHref }}" lang="{{ T.otherLang }}">{{ t[T.otherLang].langName }}</a></li>
         </ul>
       </div>
       <div>
-        <h4>Контакти</h4>
+        <h4>{{ T.footerContacts }}</h4>
         <ul>
           {%- for s in site.social %}
-          <li><a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>{{ s.label }}</a></li>
+          <li><a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>{{ T.email if s.icon == 'mail' else s.label }}</a></li>
           {%- endfor %}
         </ul>
       </div>
-      <div class="legal">© {{ site.year }} Medici Says. Думки авторки — персональні.</div>
+      <div class="legal">© {{ site.year }} Medici Says. {{ T.legal }}</div>
     </div>
   </footer>
 </body>

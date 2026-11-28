@@ -2,6 +2,7 @@
 layout: page.njk
 title: Про блог
 permalink: /about/
+translationKey: about
 show_contacts: true
 description: Medici Says — блог, щоб ділитися творами мистецтва, які здалися цікавими, і обговорювати їх разом.
 ---

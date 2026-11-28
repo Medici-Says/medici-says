@@ -1,27 +1,29 @@
 ---
 layout: base.njk
 ---
+{%- set T = t[lang] -%}
+{%- set list = collections.postsEn if lang == 'en' else collections.posts -%}
 <article class="article">
   <header>
-    <div class="kicker">{% if category %}<span class="cat">{{ category }}</span>{% endif %}<span>{{ date | monthYear }}</span></div>
+    <div class="kicker">{% if category %}<span class="cat">{{ category }}</span>{% endif %}<span>{{ date | monthYear(lang) }}</span></div>
     <h1>{{ title }}</h1>
     {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
-    <div class="byline"><span>Текст: Medici Says</span>{% if credit %}<span>{{ credit }}</span>{% endif %}</div>
+    <div class="byline"><span>{{ T.byline }}</span>{% if credit %}<span>{{ credit }}</span>{% endif %}</div>
   </header>
 
   {% if cover and show_cover %}<div class="hero"><img src="{{ cover }}" alt="{{ title }}"></div>{% endif %}
 
   <div class="body">
     {{ content | safe }}
-    <p class="signoff">для каналу <a href="{{ site.telegram }}">t.me/medicisays</a> · {{ (date | monthYear) | lower }}</p>
+    <p class="signoff">{{ T.signoff }} <a href="{{ site.telegram }}">t.me/medicisays</a> · {{ (date | monthYear(lang)) | lower if lang == 'uk' else (date | monthYear(lang)) }}</p>
   </div>
 </article>
 
 {%- set others = [] %}
-{%- for p in collections.posts %}{% if p.url != page.url and others.length < 3 %}{% set others = (others.push(p), others) %}{% endif %}{% endfor %}
+{%- for p in list %}{% if p.url != page.url and others.length < 3 %}{% set others = (others.push(p), others) %}{% endif %}{% endfor %}
 {%- if others.length %}
 <section class="more">
-  <div class="section-label"><span>Читайте також</span><a href="/">Усі тексти</a></div>
+  <div class="section-label"><span>{{ T.alsoRead }}</span><a href="{{ T.home }}">{{ T.allTexts }}</a></div>
   <div class="stories">
     {%- for post in others %}
     {% include "story.njk" %}

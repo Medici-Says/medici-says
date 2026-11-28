@@ -5,7 +5,10 @@ const md = markdownIt({ html: true, linkify: true, typographer: false, breaks: t
 const MONTHS = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
   "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
 
-const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"];
+
+const esc =(s = "") => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const inline = (s = "") => md.renderInline(String(s));
 
 function figure(src, caption, cls = "") {
@@ -34,12 +37,23 @@ export default function (eleventyConfig) {
   eleventyConfig.ignores.add("src/admin/**");
   eleventyConfig.addPassthroughCopy({ "src/style.css": "style.css" });
 
+  // Українські й англійські статті — окремі колекції
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date));
+  eleventyConfig.addCollection("postsEn", (api) =>
+    api.getFilteredByGlob("src/en/posts/*.md").sort((a, b) => b.date - a.date));
 
-  eleventyConfig.addFilter("monthYear", (d) => {
+  eleventyConfig.addFilter("monthYear", (d, lang = "uk") => {
     const date = new Date(d);
-    return `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+    const m = lang === "en" ? MONTHS_EN : MONTHS;
+    return `${m[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  });
+
+  // Адреса цієї ж сторінки іншою мовою (за translationKey)
+  eleventyConfig.addFilter("altUrl", (all, key, lang) => {
+    if (!key) return null;
+    const hit = (all || []).find((p) => p.data.translationKey === key && (p.data.lang || "uk") !== lang && p.url);
+    return hit ? hit.url : null;
   });
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("md", (s) => md.render(String(s || "")));
