@@ -6,11 +6,12 @@ translationKey: home
 {%- set T = t[lang] -%}
 {%- set list = collections.postsEn if lang == 'en' else collections.posts -%}
 <section class="intro">
-  <h1>{{ T.introTitle }}</h1>
-  <p>{{ T.introText }}</p>
+  <h1>{{ home[lang].introTitle }}</h1>
+  <p>{{ home[lang].introText }}</p>
 </section>
 
 {%- set lead = list[0] %}
+{%- for p in list %}{% if p.data.featured and not leadPicked %}{% set lead = p %}{% set leadPicked = true %}{% endif %}{% endfor %}
 {%- if lead %}
 <a class="lead-story" href="{{ lead.url }}">
   <div class="img">{% if lead.data.cover %}<img src="{{ lead.data.cover }}" alt="">{% endif %}</div>
@@ -26,7 +27,7 @@ translationKey: home
 {%- if list.length > 1 %}
 <div class="section-label"><span>{{ T.allTexts }}</span><span>{{ list.length }}</span></div>
 <div class="stories">
-  {%- for post in list %}{% if not loop.first %}
+  {%- for post in list %}{% if post.url != lead.url %}
   {% include "story.njk" %}
   {%- endif %}{% endfor %}
 </div>

@@ -34,6 +34,7 @@ collections:
     summary: "{{title}} · {{date | date('MM.YYYY')}}{{draft | ternary(' · ЧЕРНЕТКА', '')}}"
     fields:
       - { name: draft, label: "Чернетка (не показувати на сайті)", widget: boolean, default: true, required: false, hint: "Поки увімкнено — статтю збережено, але на сайті її немає. Вимкни й натисни «Опублікувати», щоб вона з'явилась." }
+      - { name: featured, label: "Головна стаття (великою на головній)", widget: boolean, default: false, required: false, hint: "Якщо увімкнено в кількох статтях — головною стане найновіша з них. Якщо ні в одній — найновіша стаття." }
       - { name: title, label: Заголовок, widget: string }
       - name: slug
         label: Адреса сторінки
@@ -71,6 +72,7 @@ collections:
     summary: "{{title}} · {{date | date('MM.YYYY')}}{{draft | ternary(' · ЧЕРНЕТКА', '')}}"
     fields:
       - { name: draft, label: "Чернетка (не показувати на сайті)", widget: boolean, default: true, required: false }
+      - { name: featured, label: "Головна стаття англійської версії", widget: boolean, default: false, required: false, hint: "Якщо увімкнено в кількох статтях — головною стане найновіша з них. Якщо ні в одній — найновіша стаття." }
       - name: translationKey
         label: Переклад статті…
         hint: "Адреса української версії, напр. shevchenko-zag — тоді перемикач УКР/EN вестиме між ними."
@@ -140,3 +142,26 @@ collections:
             modes: [rich_text, raw]
             buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list]
             editor_components: [photo, gallery, columns, video, callout]
+
+  - name: settings
+    label: Налаштування сайту
+    files:
+      - name: home
+        label: Головна сторінка і підвал
+        file: src/_data/home.json
+        format: json
+        fields:
+          - label: Українська версія
+            name: uk
+            widget: object
+            fields:
+              - { name: introTitle, label: Великий заголовок на головній, widget: string }
+              - { name: introText, label: Підпис праворуч від заголовка, widget: string }
+              - { name: footerAbout, label: Опис блогу в підвалі, widget: text }
+          - label: English version
+            name: en
+            widget: object
+            fields:
+              - { name: introTitle, label: Big headline on the home page, widget: string }
+              - { name: introText, label: Line next to the headline, widget: string }
+              - { name: footerAbout, label: Blog description in the footer, widget: text }
