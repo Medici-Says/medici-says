@@ -9,12 +9,14 @@ layout: base.njk
     {{ content | safe }}
 
     {% if show_contacts %}
-    <h2>{{ T.aboutMe }}</h2>
-    <nav class="social-links social-links--large" aria-label="{{ T.footerContacts }}">
-      {%- for s in site.social %}
-      <a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>{{ social.icon(s.icon) }}{{ T.email if s.icon == 'mail' else s.label }}</a>
-      {%- endfor %}
+    <h2>{{ T.contacts }}</h2>
+    <p class="contact-tg"><a href="{{ site.telegram }}" target="_blank" rel="noopener">{{ social.icon("telegram") }}{{ T.goTelegram }}</a></p>
+    <nav class="social-links social-links--large" aria-label="{{ T.contacts }}">
+      {%- for s in site.social %}{% if s.icon != 'telegram' and s.icon != 'mail' %}
+      <a href="{{ s.url }}" target="_blank" rel="noopener">{{ social.icon(s.icon) }}{{ s.label }}</a>
+      {%- endif %}{% endfor %}
     </nav>
+    <p class="contact-mail">{{ T.email }}: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     {% endif %}
   </div>
 </article>

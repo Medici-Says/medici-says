@@ -169,3 +169,10 @@ img, video, iframe { max-width: 100%; display: block; }
 /* Перемикач мови */
 .site-nav .lang-switch { padding: 3px 8px; border: 1px solid var(--ink); font-size: 12px; letter-spacing: .06em; }
 .site-nav .lang-switch:hover { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
+
+/* Контакти на сторінці «Про блог» */
+.body .contact-tg { margin: 0 0 1.2em; font-family: var(--sans); font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.body .contact-tg a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--blue-ink); }
+.body .contact-tg a:hover { background: var(--blue); }
+.body .contact-mail { font-family: var(--sans); font-size: 16px; color: var(--muted); }
+.body .contact-mail a { color: var(--ink); }
