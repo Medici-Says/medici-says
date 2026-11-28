@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Любомир Ведмідь
 slug: vedmid
 date: 2026-11-07

@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Роздуми про види мистецтва, натхненні грецькою міфологією
 slug: mystetstvo-mify
 date: 2026-11-05

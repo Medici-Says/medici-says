@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Ukraine WOW?
 slug: ukraine-wow
 date: 2025-10-15

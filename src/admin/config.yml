@@ -31,8 +31,9 @@ collections:
     slug: "{{fields.slug}}"
     preview_path: "{{fields.slug}}/"
     sortable_fields: ["date", "title"]
-    summary: "{{title}} · {{date | date('MM.YYYY')}}"
+    summary: "{{title}} · {{date | date('MM.YYYY')}}{{draft | ternary(' · ЧЕРНЕТКА', '')}}"
     fields:
+      - { name: draft, label: "Чернетка (не показувати на сайті)", widget: boolean, default: true, required: false, hint: "Поки увімкнено — статтю збережено, але на сайті її немає. Вимкни й натисни «Опублікувати», щоб вона з'явилась." }
       - { name: title, label: Заголовок, widget: string }
       - name: slug
         label: Адреса сторінки

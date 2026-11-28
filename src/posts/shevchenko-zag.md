@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Не тільки ягнят за селом пас
 slug: shevchenko-zag
 date: 2026-04-28

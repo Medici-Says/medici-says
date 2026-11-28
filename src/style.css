@@ -129,6 +129,13 @@ img, video, iframe { max-width: 100%; display: block; }
 .signoff a { color: var(--muted); }
 .tag { background: var(--blue); border-color: transparent; }
 
+/* Контакти */
+.contacts { list-style: none; padding: 0; margin: 0 0 1.4em; font-family: var(--sans); font-size: 16px; border-top: 1px solid var(--line); }
+.contacts li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.contacts li span { width: 110px; flex-shrink: 0; color: var(--muted); }
+.contacts a { text-decoration: none !important; word-break: break-all; }
+.footer-links a { margin-left: 14px; }
+
 /* Підвал */
 footer {
   border-top: 1px solid var(--line); padding: 28px 0 40px;

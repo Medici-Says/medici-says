@@ -14,5 +14,11 @@ description: Medici Says — блог, щоб ділитися творами м
 А ще мої думки можуть змінюватись з часом, маєте нагоду поспостерігати за еволюцією світогляду в реальному часі.
 {% endcallout %}
 
-Канал: [t.me/medicisays](https://t.me/medicisays)
-Авторка: [t.me/petrakovska](https://t.me/petrakovska)
+## Про мене
+
+<ul class="contacts">
+  <li><span>Telegram</span><a href="https://t.me/medicisays" target="_blank" rel="noopener">t.me/medicisays</a></li>
+  <li><span>Instagram</span><a href="https://instagram.com/petrakovs_ka" target="_blank" rel="noopener">@petrakovs_ka</a></li>
+  <li><span>LinkedIn</span><a href="https://linkedin.com/in/petrakovska" target="_blank" rel="noopener">linkedin.com/in/petrakovska</a></li>
+  <li><span>Пошта</span><a href="mailto:petrakovska89235@gmail.com">petrakovska89235@gmail.com</a></li>
+</ul>

@@ -11,7 +11,10 @@
   <meta property="og:image" content="{{ site.url }}{{ cover or '/images/logo-original.jpg' }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/images/logo-original.jpg">
+  <link rel="icon" type="image/png" href="/images/favicon-dark.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="/images/favicon-light.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/images/favicon-dark.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon-m.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
@@ -30,8 +33,13 @@
     {{ content | safe }}
 
     <footer>
-      <span>© {{ site.year }} Medici Says · авторка <a href="{{ site.author_telegram }}" target="_blank" rel="noopener">t.me/petrakovska</a></span>
-      <span><a href="{{ site.telegram }}" target="_blank" rel="noopener">Читати в Telegram</a></span>
+      <span>© {{ site.year }} Medici Says</span>
+      <span class="footer-links">
+        <a href="{{ site.telegram }}" target="_blank" rel="noopener">Telegram</a>
+        <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
+        <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:{{ site.email }}">Пошта</a>
+      </span>
     </footer>
   </div>
 </body>
