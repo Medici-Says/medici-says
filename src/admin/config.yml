@@ -1,7 +1,9 @@
 # Налаштування адмінки Medici Says (Decap CMS)
 backend:
   name: github
-  repo: Medici-Says/medici-says
+  repo: Medici-Says/medici-says.github.io
+  base_url: https://api.netlify.com
+  site_domain: medicisays.netlify.app
   branch: main
   commit_messages:
     create: "Нова стаття: {{slug}}"
@@ -14,8 +16,8 @@ backend:
 local_backend: true
 
 locale: uk
-site_url: https://medicisays.netlify.app
-display_url: https://medicisays.netlify.app
+site_url: https://medici-says.github.io
+display_url: https://medici-says.github.io
 logo_url: /images/logo-original.jpg
 
 media_folder: src/images/uploads

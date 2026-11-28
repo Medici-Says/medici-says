@@ -6,7 +6,7 @@ const MONTHS = ["Січень", "Лютий", "Березень", "Квітен�
   "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
 
 // Посилання на інші сайти відкриваються в новій вкладці, а блог лишається відкритим
-const SITE_HOST = "medicisays.netlify.app";
+const SITE_HOST = "medici-says.github.io";
 const defaultLinkOpen = md.renderer.rules.link_open || ((tokens, idx, opts, env, self) => self.renderToken(tokens, idx, opts));
 md.renderer.rules.link_open = (tokens, idx, opts, env, self) => {
   const href = tokens[idx].attrGet("href") || "";

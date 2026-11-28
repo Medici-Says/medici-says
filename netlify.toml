@@ -1,6 +1,12 @@
+# Сайт переїхав на GitHub Pages: https://medici-says.github.io
+# Netlify лишився тільки для входу в адмінку (OAuth через GitHub),
+# а стара адреса medicisays.netlify.app переадресовує на нову.
 [build]
-  command = "npm run build"
-  publish = "_site"
+  command = "mkdir -p _redirect && echo ok > _redirect/index.html"
+  publish = "_redirect"
 
-[build.environment]
-  NODE_VERSION = "22"
+[[redirects]]
+  from = "/*"
+  to = "https://medici-says.github.io/:splat"
+  status = 301
+  force = true
