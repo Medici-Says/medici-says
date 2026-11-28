@@ -175,3 +175,6 @@ img, video, iframe { max-width: 100%; display: block; }
 .body .contact-list li { border-bottom: 1px solid var(--line); }
 .body .contact-list a { display: block; padding: 14px 0; text-decoration: none; background: none; }
 .body .contact-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--blue-ink); background: none; }
+.body .contact-tg { margin: 18px 0 1.4em; font-family: var(--sans); font-size: 15px; font-weight: 500; }
+.body .contact-tg a { text-decoration: none; background: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.body .contact-tg a:hover { border-bottom-color: var(--blue-ink); background: none; }

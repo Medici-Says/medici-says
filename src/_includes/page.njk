@@ -10,10 +10,11 @@ layout: base.njk
     {% if show_contacts %}
     <h2>{{ T.contacts }}</h2>
     <ul class="contact-list">
-      {%- for s in site.social %}
+      {%- for s in site.social %}{% if s.icon != 'telegram' %}
       <li><a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>{{ T.email if s.icon == 'mail' else s.label }}</a></li>
-      {%- endfor %}
+      {%- endif %}{% endfor %}
     </ul>
+    <p class="contact-tg"><a href="{{ site.telegram }}" target="_blank" rel="noopener">{{ T.footerTelegram }}</a></p>
     {% endif %}
   </div>
 </article>
