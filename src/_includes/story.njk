@@ -1,0 +1,7 @@
+{#- Картка статті в сітці (без рамки) -#}
+<a class="story" href="{{ post.url }}">
+  <div class="img">{% if post.data.cover %}<img src="{{ post.data.cover }}" alt="" loading="lazy">{% endif %}</div>
+  <div class="kicker">{% if post.data.category %}<span class="cat">{{ post.data.category }}</span>{% endif %}<span>{{ post.date | monthYear }}</span></div>
+  <h3>{{ post.data.title }}</h3>
+  {% if post.data.excerpt %}<p>{{ post.data.excerpt }}</p>{% endif %}
+</a>

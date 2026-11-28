@@ -12,7 +12,7 @@
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   <script>
     // Прев'ю в адмінці виглядає як сайт
-    CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap");
+    CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap");
     CMS.registerPreviewStyle("/style.css");
 
     // Прев'ю статті праворуч — як на сайті
@@ -24,11 +24,11 @@
         return h("div", { className: "wrap" },
           h("article", { className: "article" },
             h("header", {},
+              h("div", { className: "kicker" },
+                e.getIn(["data", "category"]) ? h("span", { className: "cat" }, e.getIn(["data", "category"])) : null,
+                h("span", {}, e.getIn(["data", "date"]))),
               h("h1", {}, e.getIn(["data", "title"])),
-              e.getIn(["data", "lead"]) ? h("p", { className: "lead" }, e.getIn(["data", "lead"])) : null,
-              h("div", { className: "meta" },
-                h("span", {}, e.getIn(["data", "date"])),
-                e.getIn(["data", "category"]) ? h("span", { className: "tag" }, e.getIn(["data", "category"])) : null)),
+              e.getIn(["data", "lead"]) ? h("p", { className: "lead" }, e.getIn(["data", "lead"])) : null),
             img && e.getIn(["data", "show_cover"]) ? h("div", { className: "hero" }, h("img", { src: img.toString() })) : null,
             h("div", { className: "body" }, this.props.widgetFor("body"))));
       },

@@ -3,30 +3,29 @@ layout: base.njk
 isHome: true
 permalink: /
 ---
-<header class="masthead">
-  <a class="logo" href="/"><img src="/images/logo.png" alt="Medici Says"></a>
-  <p><span class="says">says</span> — тексти про мистецтво, виставки й фестивалі</p>
-</header>
+<section class="intro">
+  <h1>Тексти про мистецтво, виставки й фестивалі</h1>
+  <p>Рекомендації, критика і роздуми — з першої особи.</p>
+</section>
 
-<main>
-  {% for post in collections.posts %}
-    {% if loop.first %}
-    <a class="card featured" href="{{ post.url }}">
-      <div class="cover">{% if post.data.cover %}<img src="{{ post.data.cover }}" alt="">{% endif %}</div>
-      <div>
-        <h2>{{ post.data.title }}</h2>
-        {% if post.data.excerpt %}<p class="excerpt">{{ post.data.excerpt }}</p>{% endif %}
-        <div class="meta"><span>{{ post.date | monthYear }}</span>{% if post.data.category %}<span class="tag">{{ post.data.category }}</span>{% endif %}</div>
-      </div>
-    </a>
-    <div class="grid">
-    {% else %}
-      <a class="card" href="{{ post.url }}">
-        <div class="cover">{% if post.data.cover %}<img src="{{ post.data.cover }}" alt="" loading="lazy">{% endif %}</div>
-        <h2>{{ post.data.title }}</h2>
-        <div class="meta"><span>{{ post.date | monthYear }}</span>{% if post.data.category %}<span class="tag">{{ post.data.category }}</span>{% endif %}</div>
-      </a>
-    {% endif %}
-    {% if loop.last %}</div>{% endif %}
-  {% endfor %}
-</main>
+{%- set lead = collections.posts[0] %}
+{%- if lead %}
+<a class="lead-story" href="{{ lead.url }}">
+  <div class="img">{% if lead.data.cover %}<img src="{{ lead.data.cover }}" alt="">{% endif %}</div>
+  <div>
+    <div class="kicker">{% if lead.data.category %}<span class="cat">{{ lead.data.category }}</span>{% endif %}<span>{{ lead.date | monthYear }}</span></div>
+    <h2>{{ lead.data.title }}</h2>
+    {% if lead.data.excerpt %}<p class="excerpt">{{ lead.data.excerpt }}</p>{% endif %}
+    <span class="read-more">Читати</span>
+  </div>
+</a>
+{%- endif %}
+
+{%- if collections.posts.length > 1 %}
+<div class="section-label"><span>Усі тексти</span><span>{{ collections.posts.length }}</span></div>
+<div class="stories">
+  {%- for post in collections.posts %}{% if not loop.first %}
+  {% include "story.njk" %}
+  {%- endif %}{% endfor %}
+</div>
+{%- endif %}
