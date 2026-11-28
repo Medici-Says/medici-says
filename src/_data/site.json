@@ -4,8 +4,12 @@
   "description": "Medici Says — персональні тексти про виставки, фестивалі й мистецтво: рекомендації, критика і роздуми.",
   "url": "https://medicisays.netlify.app",
   "telegram": "https://t.me/medicisays",
-  "instagram": "https://instagram.com/petrakovs_ka",
-  "linkedin": "https://linkedin.com/in/petrakovska",
   "email": "petrakovska89235@gmail.com",
-  "year": 2026
+  "year": 2026,
+  "social": [
+    { "icon": "telegram", "label": "Telegram", "handle": "@medicisays", "url": "https://t.me/medicisays" },
+    { "icon": "instagram", "label": "Instagram", "handle": "@petrakovs_ka", "url": "https://instagram.com/petrakovs_ka" },
+    { "icon": "linkedin", "label": "LinkedIn", "handle": "in/petrakovska", "url": "https://linkedin.com/in/petrakovska" },
+    { "icon": "mail", "label": "Пошта", "handle": "petrakovska89235@gmail.com", "url": "mailto:petrakovska89235@gmail.com" }
+  ]
 }

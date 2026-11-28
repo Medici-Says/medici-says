@@ -129,12 +129,24 @@ img, video, iframe { max-width: 100%; display: block; }
 .signoff a { color: var(--muted); }
 .tag { background: var(--blue); border-color: transparent; }
 
-/* Контакти */
+/* Контакти й іконки */
+.ico { display: block; }
 .contacts { list-style: none; padding: 0; margin: 0 0 1.4em; font-family: var(--sans); font-size: 16px; border-top: 1px solid var(--line); }
-.contacts li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.contacts li span { width: 110px; flex-shrink: 0; color: var(--muted); }
-.contacts a { text-decoration: none !important; word-break: break-all; }
-.footer-links a { margin-left: 14px; }
+.contacts li { border-bottom: 1px solid var(--line); }
+.body .contacts a { display: flex; align-items: center; gap: 14px; padding: 14px 4px; text-decoration: none; color: var(--ink); transition: background .15s ease, padding .15s ease; }
+.body .contacts a:hover { background: var(--blue); padding-left: 12px; color: var(--ink); }
+.contacts-ico { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+.contacts-label { width: 96px; flex-shrink: 0; color: var(--muted); font-size: 14px; }
+.contacts-handle { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.contacts-arrow { color: var(--muted); }
+.social-icons { display: flex; gap: 8px; }
+.social-icons a { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: background .15s ease, border-color .15s ease; }
+.social-icons a:hover { background: var(--blue); border-color: var(--blue); }
+.social-icons .ico { width: 17px; height: 17px; }
+footer { align-items: center; }
+footer a { text-decoration: underline; text-underline-offset: 3px; }
+.social-icons a { text-decoration: none; }
+@media (max-width: 560px) { .contacts-label { display: none; } }
 
 /* Підвал */
 footer {

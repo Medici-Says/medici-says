@@ -1,3 +1,4 @@
+{%- import "social.njk" as social -%}
 <!doctype html>
 <html lang="uk">
 <head>
@@ -33,12 +34,11 @@
     {{ content | safe }}
 
     <footer>
-      <span>© {{ site.year }} Medici Says</span>
-      <span class="footer-links">
-        <a href="{{ site.telegram }}" target="_blank" rel="noopener">Telegram</a>
-        <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
-        <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:{{ site.email }}">Пошта</a>
+      <span>© {{ site.year }} Medici Says · <a href="{{ site.telegram }}" target="_blank" rel="noopener">Читати блог у Telegram</a></span>
+      <span class="social-icons">
+        {%- for s in site.social %}
+        <a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %} aria-label="{{ s.label }}" title="{{ s.label }}">{{ social.icon(s.icon) }}</a>
+        {%- endfor %}
       </span>
     </footer>
   </div>

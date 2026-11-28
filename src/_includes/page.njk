@@ -1,9 +1,24 @@
 ---
 layout: base.njk
 ---
+{%- import "social.njk" as social -%}
 <article class="article">
   <header><h1>{{ title }}</h1></header>
   <div class="body">
     {{ content | safe }}
+
+    {% if show_contacts %}
+    <h2>Про мене</h2>
+    <ul class="contacts">
+      {%- for s in site.social %}
+      <li><a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>
+        <span class="contacts-ico">{{ social.icon(s.icon) }}</span>
+        <span class="contacts-label">{{ s.label }}</span>
+        <span class="contacts-handle">{{ s.handle }}</span>
+        <span class="contacts-arrow" aria-hidden="true">↗</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+    {% endif %}
   </div>
 </article>

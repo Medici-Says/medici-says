@@ -68,6 +68,7 @@ collections:
         fields:
           - { name: layout, widget: hidden, default: page.njk }
           - { name: permalink, widget: hidden, default: /about/ }
+          - { name: show_contacts, widget: hidden, default: true }
           - { name: title, label: Заголовок, widget: string }
           - { name: description, label: Опис для Google, widget: text, required: false }
           - name: body
