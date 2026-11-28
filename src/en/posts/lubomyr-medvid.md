@@ -3,7 +3,7 @@ draft: false
 title: Lubomyr Medvid
 slug: lubomyr-medvid
 translationKey: medvid
-date: 2026-11-07
+date: 2026-07-19
 category: Review
 cover: /images/medvid/hero.jpg
 excerpt: A person before whom their whole life flashes by, every recurring situation. The open figure seems to separate all these roles from itself.
