@@ -9,12 +9,11 @@ layout: base.njk
 
     {% if show_contacts %}
     <h2>{{ T.contacts }}</h2>
-    <dl class="contact-list">
-      <div><dt>{{ T.email }}</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
-      <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/petrakovska" target="_blank" rel="noopener">linkedin.com/in/petrakovska</a></dd></div>
-      <div><dt>Instagram</dt><dd><a href="https://instagram.com/petrakovs_ka" target="_blank" rel="noopener">@petrakovs_ka</a></dd></div>
-      <div><dt>Telegram</dt><dd><a href="{{ site.telegram }}" target="_blank" rel="noopener">{{ T.goTelegram }}</a></dd></div>
-    </dl>
+    <ul class="contact-list">
+      {%- for s in site.social %}
+      <li><a href="{{ s.url }}"{% if s.icon != 'mail' %} target="_blank" rel="noopener"{% endif %}>{{ T.email if s.icon == 'mail' else s.label }}</a></li>
+      {%- endfor %}
+    </ul>
     {% endif %}
   </div>
 </article>
