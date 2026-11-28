@@ -7,9 +7,29 @@
   "email": "petrakovska89235@gmail.com",
   "year": 2026,
   "social": [
-    { "icon": "telegram", "label": "Telegram", "handle": "@medicisays", "url": "https://t.me/medicisays" },
-    { "icon": "instagram", "label": "Instagram", "handle": "@petrakovs_ka", "url": "https://instagram.com/petrakovs_ka" },
-    { "icon": "linkedin", "label": "LinkedIn", "handle": "in/petrakovska", "url": "https://linkedin.com/in/petrakovska" },
-    { "icon": "mail", "label": "Пошта", "handle": "petrakovska89235@gmail.com", "url": "mailto:petrakovska89235@gmail.com" }
+    {
+      "icon": "mail",
+      "label": "Пошта",
+      "handle": "petrakovska89235@gmail.com",
+      "url": "mailto:petrakovska89235@gmail.com"
+    },
+    {
+      "icon": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/petrakovska",
+      "url": "https://linkedin.com/in/petrakovska"
+    },
+    {
+      "icon": "instagram",
+      "label": "Instagram",
+      "handle": "@petrakovs_ka",
+      "url": "https://instagram.com/petrakovs_ka"
+    },
+    {
+      "icon": "telegram",
+      "label": "Telegram",
+      "handle": "@medicisays",
+      "url": "https://t.me/medicisays"
+    }
   ]
 }

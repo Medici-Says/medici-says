@@ -1,7 +1,6 @@
 ---
 layout: base.njk
 ---
-{%- import "social.njk" as social -%}
 {%- set T = t[lang] -%}
 <article class="article">
   <header><h1>{{ title }}</h1></header>
@@ -10,13 +9,12 @@ layout: base.njk
 
     {% if show_contacts %}
     <h2>{{ T.contacts }}</h2>
-    <p class="contact-tg"><a href="{{ site.telegram }}" target="_blank" rel="noopener">{{ social.icon("telegram") }}{{ T.goTelegram }}</a></p>
-    <nav class="social-links social-links--large" aria-label="{{ T.contacts }}">
-      {%- for s in site.social %}{% if s.icon != 'telegram' and s.icon != 'mail' %}
-      <a href="{{ s.url }}" target="_blank" rel="noopener">{{ social.icon(s.icon) }}{{ s.label }}</a>
-      {%- endif %}{% endfor %}
-    </nav>
-    <p class="contact-mail">{{ T.email }}: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <dl class="contact-list">
+      <div><dt>{{ T.email }}</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/petrakovska" target="_blank" rel="noopener">linkedin.com/in/petrakovska</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://instagram.com/petrakovs_ka" target="_blank" rel="noopener">@petrakovs_ka</a></dd></div>
+      <div><dt>Telegram</dt><dd><a href="{{ site.telegram }}" target="_blank" rel="noopener">{{ T.goTelegram }}</a></dd></div>
+    </dl>
     {% endif %}
   </div>
 </article>
