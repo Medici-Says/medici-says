@@ -1,0 +1,154 @@
+/* Medici Says — мінімалістичний блог репортажів */
+:root {
+  --bg: #ecebe8;
+  --card: #f6f5f2;
+  --ink: #141414;
+  --muted: #6b6a66;
+  --line: #d6d4cf;
+  --accent: #141414;
+  --blue: #c9dae4;      /* блакитний з логотипу Medici, світліший */
+  --blue-ink: #4a7590;
+  --radius: 10px;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+img, video, iframe { max-width: 100%; display: block; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Шапка */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0; font-size: 13px; text-transform: uppercase; letter-spacing: .04em;
+  border-bottom: 1px solid var(--line);
+}
+.topbar nav a { margin-left: 18px; }
+.topbar nav a:hover, .topbar nav a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+
+.masthead { text-align: center; padding: 56px 0 44px; }
+.masthead .logo { display: inline-block; }
+.masthead .logo img { height: 96px; width: auto; margin: 0 auto; }
+.masthead .logo-text {
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: clamp(48px, 9vw, 104px); line-height: 1; letter-spacing: -.02em;
+}
+.masthead p { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+
+/* Картки */
+.card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 14px; transition: transform .15s ease;
+}
+.card:hover { transform: translateY(-2px); }
+.card .cover {
+  aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--line);
+}
+.card .cover img { width: 100%; height: 100%; object-fit: cover; }
+.card h2 {
+  font-family: var(--serif); font-weight: 400; line-height: 1.2;
+  font-size: 24px; margin: 14px 0 10px;
+}
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.tag { border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; color: var(--ink); }
+
+.featured { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin-bottom: 24px; }
+.featured h2 { font-size: clamp(28px, 3.4vw, 40px); margin-top: 0; }
+.featured .excerpt { font-family: var(--serif); font-size: 17px; color: #333; margin: 0 0 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 64px; }
+.masthead .says { font-family: var(--serif); font-style: italic; color: var(--ink); }
+
+/* Стаття */
+.article { max-width: 720px; margin: 0 auto; padding: 24px 0 80px; }
+.article header { text-align: center; margin-bottom: 32px; }
+.article h1 {
+  font-family: var(--serif); font-weight: 400; line-height: 1.15;
+  font-size: clamp(32px, 5vw, 52px); margin: 0 0 16px;
+}
+.article .lead { font-family: var(--serif); font-size: 20px; color: #333; margin: 0 0 18px; }
+.article header .meta { justify-content: center; }
+.article .hero { margin: 0 -40px 32px; }
+.article .hero img { width: 100%; border-radius: var(--radius); }
+.body { font-family: var(--serif); font-size: 19px; line-height: 1.7; }
+.body p { margin: 0 0 1.2em; }
+.body h2 { font-weight: 400; font-size: 28px; margin: 1.8em 0 .6em; }
+.body blockquote {
+  margin: 1.6em 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink);
+  font-size: 22px; font-style: italic;
+}
+.body figure { margin: 2em 0; }
+.body figure img { width: 100%; border-radius: 6px; }
+.body figcaption { font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 8px; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
+.video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.placeholder {
+  display: flex; align-items: center; justify-content: center; height: 100%; min-height: 160px;
+  color: var(--muted); font-size: 13px; background: repeating-linear-gradient(45deg, #dedcd7 0 10px, #e4e2dd 10px 20px);
+}
+
+/* Логотип */
+.masthead .logo img { height: clamp(64px, 11vw, 120px); width: auto; }
+
+/* Елементи всередині статті */
+.body a { text-decoration: underline; text-decoration-color: var(--blue-ink); text-underline-offset: 3px; }
+.body a:hover { color: var(--blue-ink); }
+.body h3 { font-weight: 400; font-size: 24px; margin: 1.8em 0 .5em; }
+.body h4 { font-family: var(--sans); font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; margin: 2em 0 .6em; }
+.callout {
+  background: var(--blue); border-radius: 8px; padding: 18px 22px; margin: 0 0 1.6em;
+  font-size: 18px;
+}
+.callout p:last-child { margin-bottom: 0; }
+.note { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin: 1.6em 0; }
+.split.wide-text { grid-template-columns: 3fr 2fr; }
+.split.wide-right { grid-template-columns: 2fr 3fr; }
+.split > div > figure + p, .split > div > p + figure { margin-top: 1em; }
+.split > div > figure:last-child { margin-bottom: 0; }
+.split > figure, .split > div > figure { margin: 0; }
+.split > div > p:last-child { margin-bottom: 0; }
+.gallery { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 16px; margin: 2em 0; align-items: start; }
+.gallery figure { margin: 0; }
+.body figure.wide { margin-left: -40px; margin-right: -40px; }
+.listen { font-family: var(--sans); font-size: 14px; margin: -.4em 0 1em; }
+.listen a { text-decoration: none; border-bottom: 1px solid var(--ink); }
+.signoff { font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 3em; padding-top: 16px; border-top: 1px solid var(--line); }
+.signoff a { color: var(--muted); }
+.tag { background: var(--blue); border-color: transparent; }
+
+/* Підвал */
+footer {
+  border-top: 1px solid var(--line); padding: 28px 0 40px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-size: 13px; color: var(--muted);
+}
+footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .featured { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .article .hero { margin: 0 0 28px; }
+  .body figure.wide { margin-left: 0; margin-right: 0; }
+}
+@media (max-width: 640px) {
+  .split, .split.wide-text, .split.wide-right { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .masthead { padding: 36px 0 28px; }
+  .body { font-size: 18px; }
+}

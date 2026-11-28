@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Адмінка — Medici Says</title>
+  <link rel="icon" href="/images/logo-original.jpg">
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Прев'ю в адмінці виглядає як сайт
+    CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap");
+    CMS.registerPreviewStyle("/style.css");
+
+    // Прев'ю статті праворуч — як на сайті
+    const PostPreview = createClass({
+      render: function () {
+        const e = this.props.entry;
+        const cover = e.getIn(["data", "cover"]);
+        const img = cover ? this.props.getAsset(cover) : null;
+        return h("div", { className: "wrap" },
+          h("article", { className: "article" },
+            h("header", {},
+              h("h1", {}, e.getIn(["data", "title"])),
+              e.getIn(["data", "lead"]) ? h("p", { className: "lead" }, e.getIn(["data", "lead"])) : null,
+              h("div", { className: "meta" },
+                h("span", {}, e.getIn(["data", "date"])),
+                e.getIn(["data", "category"]) ? h("span", { className: "tag" }, e.getIn(["data", "category"])) : null)),
+            img && e.getIn(["data", "show_cover"]) ? h("div", { className: "hero" }, h("img", { src: img.toString() })) : null,
+            h("div", { className: "body" }, this.props.widgetFor("body"))));
+      },
+    });
+    CMS.registerPreviewTemplate("posts", PostPreview);
+
+    // Лапки " ламають шорткоди сайту, тому міняємо їх на ”
+    const q = (s) => String(s || "").replace(/"/g, "”").replace(/\n/g, " ");
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const fig = (src, cap) => src ? `<figure><img src="${src}" style="width:100%">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>` : "";
+    const para = (t) => esc(t).split(/\n{2,}/).map(p => `<p>${p}</p>`).join("");
+
+    // 1. Фото з підписом
+    CMS.registerEditorComponent({
+      id: "photo",
+      label: "Фото з підписом",
+      fields: [
+        { name: "src", label: "Фото", widget: "image" },
+        { name: "caption", label: "Підпис", widget: "string", required: false },
+        { name: "wide", label: "Ширше за текст", widget: "boolean", default: false, required: false },
+      ],
+      pattern: /^{% photo "([^"]*)", "([^"]*)"(?:, "(wide)?")? %}$/,
+      fromBlock: (m) => ({ src: m[1], caption: m[2], wide: m[3] === "wide" }),
+      toBlock: (d) => `{% photo "${q(d.src)}", "${q(d.caption)}"${d.wide ? ', "wide"' : ""} %}`,
+      toPreview: (d) => fig(d.src, d.caption),
+    });
+
+    // 2. Галерея з 2–3 фото
+    CMS.registerEditorComponent({
+      id: "gallery",
+      label: "Галерея (2–3 фото в ряд)",
+      fields: [
+        { name: "s1", label: "Фото 1", widget: "image" },
+        { name: "c1", label: "Підпис 1", widget: "string", required: false },
+        { name: "s2", label: "Фото 2", widget: "image" },
+        { name: "c2", label: "Підпис 2", widget: "string", required: false },
+        { name: "s3", label: "Фото 3 (необов'язково)", widget: "image", required: false },
+        { name: "c3", label: "Підпис 3", widget: "string", required: false },
+      ],
+      pattern: /^{% gallery "([^"]*)", "([^"]*)", "([^"]*)", "([^"]*)"(?:, "([^"]*)", "([^"]*)")? %}$/,
+      fromBlock: (m) => ({ s1: m[1], c1: m[2], s2: m[3], c2: m[4], s3: m[5] || "", c3: m[6] || "" }),
+      toBlock: (d) => `{% gallery "${q(d.s1)}", "${q(d.c1)}", "${q(d.s2)}", "${q(d.c2)}"${d.s3 ? `, "${q(d.s3)}", "${q(d.c3)}"` : ""} %}`,
+      toPreview: (d) => {
+        const items = [[d.s1, d.c1], [d.s2, d.c2], [d.s3, d.c3]].filter(([s]) => s);
+        return `<div class="gallery" style="--n:${items.length}">${items.map(([s, c]) => fig(s, c)).join("")}</div>`;
+      },
+    });
+
+    // 3. Дві колонки
+    CMS.registerEditorComponent({
+      id: "columns",
+      label: "Дві колонки (фото / текст)",
+      fields: [
+        { name: "ratio", label: "Ширина колонок", widget: "select", default: "equal",
+          options: [
+            { label: "Однакові", value: "equal" },
+            { label: "Ліва ширша", value: "left" },
+            { label: "Права ширша", value: "right" },
+          ] },
+        { name: "limg", label: "Ліва колонка — фото", widget: "image", required: false },
+        { name: "lcap", label: "Ліва колонка — підпис до фото", widget: "string", required: false },
+        { name: "ltext", label: "Ліва колонка — текст", widget: "text", required: false },
+        { name: "rimg", label: "Права колонка — фото", widget: "image", required: false },
+        { name: "rcap", label: "Права колонка — підпис до фото", widget: "string", required: false },
+        { name: "rtext", label: "Права колонка — текст", widget: "text", required: false },
+      ],
+      pattern: /^{% columns "([^"]*)", "([^"]*)", "([^"]*)", "([^"]*)", "([^"]*)" %}\n?([\s\S]*?)\n?<!--right-->\n?([\s\S]*?)\n?{% endcolumns %}$/,
+      fromBlock: (m) => ({ limg: m[1], lcap: m[2], rimg: m[3], rcap: m[4], ratio: m[5] || "equal", ltext: (m[6] || "").trim(), rtext: (m[7] || "").trim() }),
+      toBlock: (d) => `{% columns "${q(d.limg)}", "${q(d.lcap)}", "${q(d.rimg)}", "${q(d.rcap)}", "${d.ratio || "equal"}" %}\n${(d.ltext || "").trim()}\n<!--right-->\n${(d.rtext || "").trim()}\n{% endcolumns %}`,
+      toPreview: (d) => {
+        const cls = d.ratio === "left" ? "split wide-text" : d.ratio === "right" ? "split wide-right" : "split";
+        return `<div class="${cls}"><div>${fig(d.limg, d.lcap)}${para(d.ltext)}</div><div>${fig(d.rimg, d.rcap)}${para(d.rtext)}</div></div>`;
+      },
+    });
+
+    // 4. Відео
+    CMS.registerEditorComponent({
+      id: "video",
+      label: "Відео (YouTube, Wistia, Vimeo)",
+      fields: [
+        { name: "url", label: "Посилання на відео", widget: "string", hint: "Просто скопіюй адресу відео з браузера" },
+        { name: "caption", label: "Підпис", widget: "string", required: false },
+      ],
+      pattern: /^{% video "([^"]*)"(?:, "([^"]*)")? %}$/,
+      fromBlock: (m) => ({ url: m[1], caption: m[2] || "" }),
+      toBlock: (d) => `{% video "${q(d.url)}"${d.caption ? `, "${q(d.caption)}"` : ""} %}`,
+      toPreview: (d) => `<div style="background:#111;color:#fff;padding:40px;text-align:center;border-radius:6px">▶ Відео: ${esc(d.url)}</div>${d.caption ? `<p class="note">${esc(d.caption)}</p>` : ""}`,
+    });
+
+    // 5. Виноска
+    CMS.registerEditorComponent({
+      id: "callout",
+      label: "Виноска (блакитний блок)",
+      fields: [{ name: "text", label: "Текст", widget: "text" }],
+      pattern: /^{% callout %}\n?([\s\S]*?)\n?{% endcallout %}$/,
+      fromBlock: (m) => ({ text: (m[1] || "").trim() }),
+      toBlock: (d) => `{% callout %}\n${(d.text || "").trim()}\n{% endcallout %}`,
+      toPreview: (d) => `<div class="callout">${para(d.text)}</div>`,
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+<article class="article">
+  <header>
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+    <div class="meta"><span>{{ date | monthYear }}</span>{% if category %}<span class="tag">{{ category }}</span>{% endif %}{% if credit %}<span>{{ credit }}</span>{% endif %}</div>
+  </header>
+
+  {% if cover and show_cover %}<div class="hero"><img src="{{ cover }}" alt="{{ title }}"></div>{% endif %}
+
+  <div class="body">
+    {{ content | safe }}
+    <p class="signoff">для каналу <a href="{{ site.telegram }}">t.me/medicisays</a> · {{ (date | monthYear) | lower }}</p>
+  </div>
+</article>

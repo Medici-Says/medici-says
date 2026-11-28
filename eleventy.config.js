@@ -1,0 +1,84 @@
+import markdownIt from "markdown-it";
+
+const md = markdownIt({ html: true, linkify: true, typographer: false, breaks: true });
+
+const MONTHS = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
+  "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
+
+const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const inline = (s = "") => md.renderInline(String(s));
+
+function figure(src, caption, cls = "") {
+  if (!src) return "";
+  const cap = caption ? `<figcaption>${inline(caption)}</figcaption>` : "";
+  return `<figure${cls ? ` class="${cls}"` : ""}><img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">${cap}</figure>`;
+}
+
+function videoEmbed(url = "") {
+  url = String(url).trim();
+  let m;
+  if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/)))
+    return `https://www.youtube-nocookie.com/embed/${m[1]}`;
+  if ((m = url.match(/wistia\.(?:com|net)\/(?:medias|embed\/iframe)\/(\w+)/)))
+    return `https://fast.wistia.net/embed/iframe/${m[1]}`;
+  if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
+    return `https://player.vimeo.com/video/${m[1]}`;
+  return null;
+}
+
+export default function (eleventyConfig) {
+  eleventyConfig.setLibrary("md", md);
+
+  eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  eleventyConfig.ignores.add("src/admin/**");
+  eleventyConfig.addPassthroughCopy({ "src/style.css": "style.css" });
+
+  eleventyConfig.addCollection("posts", (api) =>
+    api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date));
+
+  eleventyConfig.addFilter("monthYear", (d) => {
+    const date = new Date(d);
+    return `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  });
+  eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("md", (s) => md.render(String(s || "")));
+
+  // ---- Блоки для статей (ті самі є в адмінці) ----
+
+  // Фото з підписом
+  eleventyConfig.addShortcode("photo", (src, caption = "", wide = "") =>
+    figure(src, caption, wide === "wide" ? "wide" : ""));
+
+  // Галерея з 2–3 фото
+  eleventyConfig.addShortcode("gallery", (s1, c1, s2, c2, s3 = "", c3 = "") => {
+    const items = [[s1, c1], [s2, c2], [s3, c3]].filter(([s]) => s);
+    return `<div class="gallery" style="--n:${items.length}">${items.map(([s, c]) => figure(s, c)).join("")}</div>`;
+  });
+
+  // Дві колонки: у кожній — фото (за бажанням) і текст (за бажанням)
+  eleventyConfig.addPairedShortcode("columns", (content, limg = "", lcap = "", rimg = "", rcap = "", ratio = "equal") => {
+    const [left = "", right = ""] = content.split("<!--right-->");
+    const col = (img, cap, text) => `<div>${figure(img, cap)}${text.trim() ? md.render(text.trim()) : ""}</div>`;
+    const cls = ratio === "left" ? "split wide-text" : ratio === "right" ? "split wide-right" : "split";
+    return `<div class="${cls}">${col(limg, lcap, left)}${col(rimg, rcap, right)}</div>`;
+  });
+
+  // Відео з YouTube, Wistia або Vimeo
+  eleventyConfig.addShortcode("video", (url, caption = "") => {
+    const src = videoEmbed(url);
+    if (!src) return `<p><a href="${esc(url)}">${esc(url)}</a></p>`;
+    const cap = caption ? `<figcaption>${inline(caption)}</figcaption>` : "";
+    return `<figure><div class="video"><iframe src="${src}" title="${esc(caption || "Відео")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${cap}</figure>`;
+  });
+
+  // Виноска на блакитному фоні
+  eleventyConfig.addPairedShortcode("callout", (content) =>
+    `<div class="callout">${md.render(content.trim())}</div>`);
+
+  return {
+    dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+  };
+}

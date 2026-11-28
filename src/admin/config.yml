@@ -1,0 +1,77 @@
+# Налаштування адмінки Medici Says (Decap CMS)
+backend:
+  name: github
+  repo: GITHUB_USER/medici-says   # заміниться під час публікації
+  branch: main
+  commit_messages:
+    create: "Нова стаття: {{slug}}"
+    update: "Редагування: {{slug}}"
+    delete: "Видалено: {{slug}}"
+    uploadMedia: "Фото: {{path}}"
+    deleteMedia: "Видалено фото: {{path}}"
+
+# Дозволяє тестувати адмінку на комп'ютері (npx decap-server)
+local_backend: true
+
+locale: uk
+site_url: https://medicisays.netlify.app
+display_url: https://medicisays.netlify.app
+logo_url: /images/logo-original.jpg
+
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Статті
+    label_singular: Статтю
+    folder: src/posts
+    extension: md
+    create: true
+    slug: "{{fields.slug}}"
+    preview_path: "{{fields.slug}}/"
+    sortable_fields: ["date", "title"]
+    summary: "{{title}} · {{date | date('MM.YYYY')}}"
+    fields:
+      - { name: title, label: Заголовок, widget: string }
+      - name: slug
+        label: Адреса сторінки
+        hint: "Латиницею, через дефіс, напр. vystavka-v-zag. Стане адресою: medicisays…/vystavka-v-zag/. Після публікації краще не змінювати."
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Лише малі латинські літери, цифри й дефіси"]
+      - { name: date, label: Дата, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - name: category
+        label: Рубрика
+        widget: select
+        options: [Огляд, Репортаж, Есей, Розмова, Нотатки]
+        default: Огляд
+      - { name: cover, label: Обкладинка, widget: image, required: false, hint: "Показується на головній сторінці і в прев'ю для соцмереж" }
+      - { name: show_cover, label: Показувати обкладинку вгорі статті, widget: boolean, default: false, required: false }
+      - { name: lead, label: Підзаголовок, widget: text, required: false, hint: "Необов'язково. Великий текст під заголовком" }
+      - { name: excerpt, label: Короткий опис для головної, widget: text, required: false }
+      - { name: credit, label: Підпис (напр. «Фото — моя плівка»), widget: string, required: false }
+      - { name: description, label: Опис для Google, widget: text, required: false, hint: "1–2 речення. Якщо порожньо — візьметься короткий опис" }
+      - name: body
+        label: Текст
+        widget: markdown
+        modes: [rich_text, raw]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [photo, gallery, columns, video, callout]
+
+  - name: pages
+    label: Сторінки
+    files:
+      - name: about
+        label: Про блог
+        file: src/about.md
+        fields:
+          - { name: layout, widget: hidden, default: page.njk }
+          - { name: permalink, widget: hidden, default: /about/ }
+          - { name: title, label: Заголовок, widget: string }
+          - { name: description, label: Опис для Google, widget: text, required: false }
+          - name: body
+            label: Текст
+            widget: markdown
+            modes: [rich_text, raw]
+            buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list]
+            editor_components: [photo, gallery, columns, video, callout]

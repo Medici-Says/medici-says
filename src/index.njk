@@ -1,0 +1,32 @@
+---
+layout: base.njk
+isHome: true
+permalink: /
+---
+<header class="masthead">
+  <a class="logo" href="/"><img src="/images/logo.png" alt="Medici Says"></a>
+  <p><span class="says">says</span> — тексти про мистецтво, виставки й фестивалі</p>
+</header>
+
+<main>
+  {% for post in collections.posts %}
+    {% if loop.first %}
+    <a class="card featured" href="{{ post.url }}">
+      <div class="cover">{% if post.data.cover %}<img src="{{ post.data.cover }}" alt="">{% endif %}</div>
+      <div>
+        <h2>{{ post.data.title }}</h2>
+        {% if post.data.excerpt %}<p class="excerpt">{{ post.data.excerpt }}</p>{% endif %}
+        <div class="meta"><span>{{ post.date | monthYear }}</span>{% if post.data.category %}<span class="tag">{{ post.data.category }}</span>{% endif %}</div>
+      </div>
+    </a>
+    <div class="grid">
+    {% else %}
+      <a class="card" href="{{ post.url }}">
+        <div class="cover">{% if post.data.cover %}<img src="{{ post.data.cover }}" alt="" loading="lazy">{% endif %}</div>
+        <h2>{{ post.data.title }}</h2>
+        <div class="meta"><span>{{ post.date | monthYear }}</span>{% if post.data.category %}<span class="tag">{{ post.data.category }}</span>{% endif %}</div>
+      </a>
+    {% endif %}
+    {% if loop.last %}</div>{% endif %}
+  {% endfor %}
+</main>
