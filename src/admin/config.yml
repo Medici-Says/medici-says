@@ -1,7 +1,7 @@
 # Налаштування адмінки Medici Says (Decap CMS)
 backend:
   name: github
-  repo: GITHUB_USER/medici-says   # заміниться під час публікації
+  repo: Medici-Says/medici-says
   branch: main
   commit_messages:
     create: "Нова стаття: {{slug}}"
