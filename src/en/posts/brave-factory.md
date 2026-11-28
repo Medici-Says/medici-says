@@ -11,7 +11,7 @@ credit: Photos — my film
 excerpt: Personal thoughts on a festival I went to for the first time — for friends, for people who don't listen to electronic music, for the practical ones and for insiders.
 description: "Personal impressions of the Brave!Factory festival in Kyiv: for friends, for people who don't listen to electronic music, for the practical ones and for insiders — plus the sets I remember."
 ---
-If you don't know what Brave is (Brave!Factory, an underground music and art festival in Kyiv), read this great piece on [donttakefake.com](https://donttakefake.com/masshtabuvaty-vse-closer-ogolosyv-lajnap-ta-programu-brave-factory-2025/) (in Ukrainian).
+If you don't know what Brave is ([Brave!Factory](https://www.instagram.com/bravefactoryfestival/), an underground music and art festival in Kyiv), read this great piece on [donttakefake.com](https://donttakefake.com/masshtabuvaty-vse-closer-ogolosyv-lajnap-ta-programu-brave-factory-2025/) (in Ukrainian).
 
 {% callout %}
 These are my personal thoughts on a festival I went to for the first time. I'd heard a lot about it and it feels important to me. I want to reflect on my impressions and maybe inspire someone to support initiatives like this and dig deeper into art.
@@ -58,7 +58,7 @@ Brave is made from trash, by professionals fed up with commercial work who made 
 
 ### The Maneken
 
-My favourite observation about him is that he's known as ONUKA's husband (ONUKA is a Ukrainian electronic-folk singer) — here it is, a world where feminism has won.
+My favourite observation about him is that he's known as [ONUKA](https://en.wikipedia.org/wiki/Onuka)'s husband (ONUKA is a Ukrainian electronic-folk singer) — here it is, a world where feminism has won.
 
 Not Brave's usual format. But after a whole day of techno, listening to a saxophone was nice. I liked the layering of instruments in the arrangement, especially the brass. Plus the location in the “thickets”, as his tour manager reportedly put it, was warm, green and cosy, so the atmosphere of the show was romantic — a perfect end to the festival's first day.
 
@@ -92,7 +92,7 @@ Variety. This set had everything from lambada to drum'n'bass. The djembe (West A
 
 [listen ↗](https://soundcloud.com/1djplead)
 
-{% photo "/images/brave/123124-001231240007.jpg", "No decent video of the set — I was busy dancing. Here are the artificial snow machines that, back when they worked, were used at the Dovzhenko Film Studios (Kyiv's legendary film studio)" %}
+{% photo "/images/brave/123124-001231240007.jpg", "No decent video of the set — I was busy dancing. Here are the artificial snow machines that, back when they worked, were used at the [Dovzhenko Film Studios](https://dovzhenkofilm.com.ua/en/) (Kyiv's legendary film studio)" %}
 
 ### Hillmer
 

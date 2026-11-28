@@ -10,7 +10,7 @@ excerpt: If you want to soak up the depth of Ukrainian culture and feel proud of
 description: "Notes on Ukraine WOW at Kyiv railway station: a superbly produced amusement park of Ukrainian identity — and why I missed the questions."
 ---
 {% callout %}
-If you want to soak up the depth of Ukrainian culture, get inspired to research your own family roots and feel proud to be connected to what Ukrainians have achieved, you should go to Ukraine WOW. Kyiv railway station, the pavilion on track 14.
+If you want to soak up the depth of Ukrainian culture, get inspired to research your own family roots and feel proud to be connected to what Ukrainians have achieved, you should go to [Ukraine WOW](https://en.wikipedia.org/wiki/Ukraine_WOW). Kyiv railway station, the pavilion on track 14.
 {% endcallout %}
 
 {% photo "/images/wow/hero.jpg", "" %}

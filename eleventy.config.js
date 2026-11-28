@@ -5,7 +5,19 @@ const md = markdownIt({ html: true, linkify: true, typographer: false, breaks: t
 const MONTHS = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
   "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
 
-const MONTHS_EN = ["January", "February", "March", "April", "May", "June",
+// Посилання на інші сайти відкриваються в новій вкладці, а блог лишається відкритим
+const SITE_HOST = "medicisays.netlify.app";
+const defaultLinkOpen = md.renderer.rules.link_open || ((tokens, idx, opts, env, self) => self.renderToken(tokens, idx, opts));
+md.renderer.rules.link_open = (tokens, idx, opts, env, self) => {
+  const href = tokens[idx].attrGet("href") || "";
+  if (/^https?:\/\//i.test(href) && !href.includes(SITE_HOST)) {
+    tokens[idx].attrSet("target", "_blank");
+    tokens[idx].attrSet("rel", "noopener");
+  }
+  return defaultLinkOpen(tokens, idx, opts, env, self);
+};
+
+const MONTHS_EN =["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
 
 const esc =(s = "") => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");

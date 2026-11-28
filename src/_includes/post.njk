@@ -15,7 +15,7 @@ layout: base.njk
 
   <div class="body">
     {{ content | safe }}
-    <p class="signoff">{{ T.signoff }} <a href="{{ site.telegram }}">t.me/medicisays</a> · {{ (date | monthYear(lang)) | lower if lang == 'uk' else (date | monthYear(lang)) }}</p>
+    <p class="signoff">{{ T.signoff }} <a href="{{ site.telegram }}" target="_blank" rel="noopener">t.me/medicisays</a> · {{ (date | monthYear(lang)) | lower if lang == 'uk' else (date | monthYear(lang)) }}</p>
   </div>
 </article>
 

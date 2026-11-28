@@ -17,7 +17,7 @@ description: "Notes on the Shevchenko exhibition “HE” at ZAG in Lviv: the Ko
 Shevchenko (Taras Shevchenko, Ukraine's national poet — and a painter) is such a significant figure in our culture that everyone, it seems, has their own history with him. I wrote poems about him at school. They were about how he missed the abolition of serfdom by a single year. It made me furious — he fought for it and couldn't share the moment his ideas triumphed — and at the same time I was struck by the symbolism of how close those two dates were.
 {% endcolumns %}
 
-At the exhibition **at ZAG** (a gallery in Lviv) the biggest discovery for me was **how professional our Kobzar (as Shevchenko is often called, after his book of poems) was as an artist.** Yes, in my imagination he painted his oils somewhere in between herding lambs beyond the village.
+At the exhibition **at [ZAG](https://zag.com.ua/en)** (a gallery in Lviv) the biggest discovery for me was **how professional our Kobzar (as Shevchenko is often called, after his book of poems) was as an artist.** Yes, in my imagination he painted his oils somewhere in between herding lambs beyond the village.
 
 {% columns "/images/shev/02-kateryna.jpg", "“Kateryna”. I came across an interpretation of the symbols: the broken oak twig as a broken fate, the legs posed like the Madonna's, the little dog as a symbol of chaos, the spoon-maker as a dispassionate observer", "/images/shev/03-rembrandt.jpg", "A copy of Rembrandt's “Parable of the Labourers in the Vineyard”, etching", "equal" %}
 <!--right-->
@@ -50,7 +50,7 @@ And most importantly, the whole exhibition feels cohesive thanks to the well-tho
 The gallery staff's work with children is touching.
 
 {% columns "/images/shev/13-guggenheim.jpg", "", "/images/shev/14-zag-dity.jpg", "", "equal" %}
-I took this photo in Venice, at the Peggy Guggenheim Collection. Back then I was moved by the interaction between the children, the lecturer and Magritte. How great, I thought, that they get to let works of art pass through them and form their own impressions.
+I took this photo in Venice, at the [Peggy Guggenheim Collection](https://www.guggenheim-venice.it/en/). Back then I was moved by the interaction between the children, the lecturer and Magritte. How great, I thought, that they get to let works of art pass through them and form their own impressions.
 <!--right-->
 And this one is from ZAG, at the Shevchenko exhibition. A reminder that our new tiny humans get to experience democratic practices first-hand.
 {% endcolumns %}
@@ -65,4 +65,4 @@ Shevchenko's works are so delicate, masterful and refined. I remember from child
 
 So, a definite recommendation — thank you to my friends who shared this visit with me 🤍
 
-The exhibition runs until 20 June, so you still have time to get to Lviv. [HE (ВІН)](https://zag.com.ua/exhibition/vin)
+The exhibition runs until 20 June, so you still have time to get to Lviv. [HE (ВІН)](https://zag.com.ua/en/exhibition/vin)
