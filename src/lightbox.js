@@ -21,7 +21,7 @@
       <span class="lb-nav"><button type="button" class="lb-prev">${L.prev}</button><button type="button" class="lb-next">${L.next}</button></span>
       <button type="button" class="lb-close">${L.close}</button>
     </div>
-    <div class="lb-stage"><img class="lb-img" alt=""></div>
+    <div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>
     <p class="lb-cap"></p>`;
   document.body.append(box);
 
@@ -125,52 +125,56 @@
   const pts = new Map();
   let start = null, moved = false, lastTap = 0;
 
-  stage.addEventListener("pointerdown", (e) => {
-    stage.setPointerCapture(e.pointerId);
-    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    moved = false;
-    start = snapshot();
-  });
-
+  // start — стан на початку жесту: px/py — точка пальця чи курсора (для двох — середина),
+  // d — відстань між пальцями, s/x/y — масштаб і зсув фото
   const snapshot = () => {
     const p = [...pts.values()];
-    const c = p.length > 1
-      ? { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) }
-      : { x: p[0].x, y: p[0].y, d: 0 };
-    return { ...c, n: p.length, s, x, y };
+    const two = p.length > 1;
+    return {
+      n: p.length,
+      px: two ? (p[0].x + p[1].x) / 2 : p[0].x,
+      py: two ? (p[0].y + p[1].y) / 2 : p[0].y,
+      d: two ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0,
+      s, x, y,
+    };
   };
+
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    e.preventDefault();
+    stage.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) moved = false;
+    start = snapshot();
+  });
 
   stage.addEventListener("pointermove", (e) => {
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const now = snapshot();
     if (now.n !== start.n) { start = now; return; }
-    if (Math.hypot(now.x - start.x, now.y - start.y) > 4 || now.n > 1) moved = true;
+    if (now.n > 1 || Math.hypot(now.px - start.px, now.py - start.py) > 4) moved = true;
     if (!moved) return;
     if (now.n > 1 && start.d) {
+      // щипок: точка між пальцями лишається під пальцями
       const ns = Math.min(MAX, Math.max(1, start.s * now.d / start.d));
       const r = stage.getBoundingClientRect();
-      const ox = start.x - (r.left + r.width / 2), oy = start.y - (r.top + r.height / 2);
-      // точка під пальцями лишається під пальцями
-      x = ox - (ox - startPos.x) * (ns / start.s) + (now.x - start.x);
-      y = oy - (oy - startPos.y) * (ns / start.s) + (now.y - start.y);
+      const ox = start.px - (r.left + r.width / 2), oy = start.py - (r.top + r.height / 2);
+      x = ox - (ox - start.x) * (ns / start.s) + (now.px - start.px);
+      y = oy - (oy - start.y) * (ns / start.s) + (now.py - start.py);
       s = ns;
     } else if (s > 1) {
-      x = startPos.x + (now.x - start.x);
-      y = startPos.y + (now.y - start.y);
+      x = start.x + (now.px - start.px);
+      y = start.y + (now.py - start.py);
     }
     clamp();
     apply(false);
   });
 
-  // Позиція фото на початку жесту
-  let startPos = { x: 0, y: 0 };
-  stage.addEventListener("pointerdown", () => { startPos = { x, y }; }, true);
-
   const up = (e) => {
     if (!pts.has(e.pointerId)) return;
     pts.delete(e.pointerId);
-    if (pts.size) { start = snapshot(); startPos = { x, y }; return; }
+    if (pts.size) { start = snapshot(); return; }
     if (s < 1.02) { s = 1; x = y = 0; apply(true); }
     if (moved) return;
     // Тап по порожньому місці поза фото — закрити
