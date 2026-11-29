@@ -100,6 +100,7 @@ img, video, iframe { max-width: 100%; display: block; }
 
 .body figure { margin: 2.2em 0; }
 .body figure img, .body figure > video { width: 100%; }
+.body figure img { height: auto; }
 .body figure > video { background: #000; }
 .body figure.clip > video { max-height: 80vh; width: auto; margin: 0 auto; }
 .body figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--muted); }
@@ -206,3 +207,15 @@ html.lb-open { overflow: hidden; }
 .lb.zoomed .lb-img:active { cursor: grabbing; }
 .lb-cap { margin: 0; padding: 0 var(--gutter) 16px; max-width: 760px; align-self: center; text-align: center; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .lb-cap:empty, .lb.zoomed .lb-cap { display: none; }
+
+/* ---------- Зміст статті ---------- */
+html { scroll-behavior: smooth; }
+.body h2[id], .body h3[id] { scroll-margin-top: 24px; }
+.toc { margin: 0 0 2.6em; padding: 16px 0 18px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-family: var(--sans); }
+.toc-title { margin: 0 0 10px !important; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.toc ol { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.5; }
+.toc li { margin: 0; padding: 3px 0; }
+.toc .toc-h3 { padding-left: 1.4em; font-size: 14px; }
+.body .toc a { text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.body .toc .toc-h3 a { color: #444; }
+.body .toc a:hover { background: none; border-bottom-color: var(--ink); }

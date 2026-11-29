@@ -22,7 +22,8 @@
     "otherLabel": "EN",
     "otherTitle": "English version",
     "contacts": "Контакти",
-    "goTelegram": "Перейти в блог у Telegram"
+    "goTelegram": "Перейти в блог у Telegram",
+    "toc": "Зміст"
   },
   "en": {
     "home": "/en/",
@@ -47,6 +48,7 @@
     "otherLabel": "УКР",
     "otherTitle": "Українська версія",
     "contacts": "Contacts",
-    "goTelegram": "Go to the blog on Telegram (in Ukrainian)"
+    "goTelegram": "Go to the blog on Telegram (in Ukrainian)",
+    "toc": "Contents"
   }
 }

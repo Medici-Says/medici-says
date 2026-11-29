@@ -18,6 +18,19 @@ md.renderer.rules.link_open = (tokens, idx, opts, env, self) => {
   return defaultLinkOpen(tokens, idx, opts, env, self);
 };
 
+// Якорі для заголовків (## і ###) — щоб на них могли вести посилання змісту
+md.core.ruler.push("heading_ids", (state) => {
+  const used = state.env.__ids || (state.env.__ids = {});
+  const t = state.tokens;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i].type !== "heading_open" || !/^h[23]$/.test(t[i].tag)) continue;
+    const text = t[i + 1].children.map((c) => c.content).join("");
+    let id = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "section";
+    if (used[id]) id += "-" + ++used[id]; else used[id] = 1;
+    t[i].attrSet("id", id);
+  }
+});
+
 const MONTHS_EN =["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
 
@@ -30,12 +43,12 @@ function figure(src, caption, cls = "") {
   // Власне відео (mp4): постер — файл з тією ж назвою .jpg поруч
   const media = /\.mp4$/i.test(src)
     ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/i, ".jpg"))}" controls playsinline preload="none"></video>`
-    : `<img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">`;
+    : `<img src="${esc(src)}" alt="${esc(caption)}"${dimsAttr(src)} loading="lazy">`;
   return `<figure${cls ? ` class="${cls}"` : ""}>${media}${cap}</figure>`;
 }
 
-// Ширина/висота JPEG (читаємо заголовок файлу); 0.75 — якщо не вдалось
-function aspect(src = "") {
+// Ширина й висота JPEG (читаємо заголовок файлу); null — якщо не вдалось
+function dims(src = "") {
   const file = "src" + String(src).replace(/\.mp4$/i, ".jpg");
   try {
     const b = readFileSync(file);
@@ -43,11 +56,21 @@ function aspect(src = "") {
     while (i < b.length) {
       const m = b[i + 1], len = b.readUInt16BE(i + 2);
       if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m))
-        return +(b.readUInt16BE(i + 7) / b.readUInt16BE(i + 5)).toFixed(4);
+        return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
       i += 2 + len;
     }
   } catch {}
-  return 0.75;
+  return null;
+}
+// Ширина/висота; 0.75 — якщо не вдалось
+function aspect(src = "") {
+  const d = dims(src);
+  return d ? +(d[0] / d[1]).toFixed(4) : 0.75;
+}
+// Розміри у тегу — щоб сторінка не «стрибала», поки фото вантажаться
+function dimsAttr(src) {
+  const d = /\.jpe?g$/i.test(src) ? dims(src) : null;
+  return d ? ` width="${d[0]}" height="${d[1]}"` : "";
 }
 
 function videoEmbed(url = "") {
@@ -94,6 +117,14 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("md", (s) => md.render(String(s || "")));
+
+  // Зміст статті з її заголовків ## і ### (показуємо, якщо розділів хоча б три)
+  eleventyConfig.addFilter("toc", (html = "") => {
+    const items = [...String(html).matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)]
+      .map(([, lvl, id, inner]) => ({ lvl: +lvl, id, text: inner.replace(/<[^>]+>/g, "").trim() }));
+    if (items.filter((x) => x.lvl === 2).length < 3) return "";
+    return items.map((x) => `<li class="toc-h${x.lvl}"><a href="#${x.id}">${x.text}</a></li>`).join("");
+  });
 
   // ---- Блоки для статей (ті самі є в адмінці) ----
 

@@ -14,6 +14,13 @@ layout: base.njk
   {% if cover and show_cover %}<div class="hero"><img src="{{ cover }}" alt="{{ title }}"></div>{% endif %}
 
   <div class="body">
+    {%- set tocItems = content | toc %}
+    {%- if tocItems and toc !== false %}
+    <nav class="toc" aria-label="{{ T.toc }}">
+      <p class="toc-title">{{ T.toc }}</p>
+      <ol>{{ tocItems | safe }}</ol>
+    </nav>
+    {%- endif %}
     {{ content | safe }}
     <p class="signoff">{{ T.signoff }} <a href="{{ site.telegram }}" target="_blank" rel="noopener">t.me/medicisays</a> · {{ (date | monthYear(lang)) | lower if lang == 'uk' else (date | monthYear(lang)) }}</p>
   </div>
