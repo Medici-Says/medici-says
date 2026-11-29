@@ -124,6 +124,7 @@ img, video, iframe { max-width: 100%; display: block; }
 .tiles .tile { min-width: 0; }
 .body .tiles figure { margin: 0; height: 100%; }
 .body .tiles img, .body .tiles video { width: 100%; height: 100%; object-fit: cover; }
+.body .tiles-caption { margin: -1.6em 0 2.2em; font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--muted); }
 
 .signoff { margin-top: 3em !important; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 13px; color: var(--muted); }
 .signoff a { color: var(--muted); }

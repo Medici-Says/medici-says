@@ -54,7 +54,7 @@ description: "61-ша Венеційська бієнале 2026, тема In Mi
 
 Джардіні — це сади з історичними павільйонами країн, і саме тут починається більшість маршрутів. Прямо на вході в головну локацію цього року відвідувачів зустрічав наш виставковий проєкт «Гарантії безпеки» — евакуатор на київських номерах, що тримав врятовану покровську скульптуру паперового оленя. Докладніше — в [Суспільне Культура](https://suspilne.media/culture/1298693-ak-garantii-bezpeki-uze-uvijsli-do-istorii-ukrainskih-paviljoniv-na-venecijskij-bienale/).
 
-{% gallery "/images/biennale-2026/deer-1.jpg", "", "/videos/biennale-2026/deer.mp4", "Жанна Кадирова, *Гарантії безпеки*: евакуатор з покровським оленем на вході до Джардіні" %}
+{% row "/images/biennale-2026/deer-1.jpg", "/videos/biennale-2026/deer.mp4", "Жанна Кадирова, *Гарантії безпеки*: евакуатор з покровським оленем на вході до Джардіні" %}
 
 ### Центральний павільйон
 
@@ -62,15 +62,13 @@ description: "61-ша Венеційська бієнале 2026, тема In Mi
 
 Також був павільйон команди бієнале — з великою кількістю мерчу й посиланнями на попередні роки.
 
-{% photo "/images/biennale-2026/central.jpg", "Центральний павільйон, Джардіні" %}
-
 ### Бельгія
 
 *IT NEVER SSST*. Художниця: Miet Warlop. Кураторка: Caroline Dumalin.
 
 Як небайдужу до лінгвістики людину, мене, звісно, привабила інсталяція різними мовами при вході в павільйон. Всередині їх можна було розбити звуком, натискаючи на відповідну педаль.
 
-{% gallery "/images/biennale-2026/belgium-1.jpg", "", "/images/biennale-2026/belgium-3.jpg", "", "/videos/biennale-2026/belgium.mp4", "Miet Warlop, *IT NEVER SSST*. Павільйон Бельгії, Джардіні" %}
+{% row "/images/biennale-2026/belgium-1.jpg", "/images/biennale-2026/belgium-3.jpg", "/videos/biennale-2026/belgium.mp4", "Miet Warlop, *IT NEVER SSST*. Павільйон Бельгії, Джардіні" %}
 
 ### Іспанія
 
@@ -78,7 +76,7 @@ description: "61-ша Венеційська бієнале 2026, тема In Mi
 
 Oriol Vilanova вирішив виразити ідею In Minor Keys, звернувшись до того, що уособлює руйнування, трансформацію і нове життя, — блошиного ринку. Абсолютним хітом були безліч ретролистівок на стінах.
 
-{% gallery "/images/biennale-2026/spain-1.jpg", "", "/images/biennale-2026/spain-3.jpg", "", "/images/biennale-2026/spain-2.jpg", "Oriol Vilanova, *LOS RESTOS*. Павільйон Іспанії, Джардіні" %}
+{% row "/images/biennale-2026/spain-1.jpg", "/images/biennale-2026/spain-3.jpg", "/images/biennale-2026/spain-2.jpg", "Oriol Vilanova, *LOS RESTOS*. Павільйон Іспанії, Джардіні" %}
 
 ### Фінляндія
 
@@ -86,7 +84,7 @@ Oriol Vilanova вирішив виразити ідею In Minor Keys, звер�
 
 Єті, вітер у волоссі, пухнасті мікрофони проти вітру.
 
-{% gallery "/images/biennale-2026/finland.jpg", "", "/videos/biennale-2026/finland.mp4", "Jenna Sutela, *Aeolian Suite*. Павільйон Аалто (Фінляндія), Джардіні" %}
+{% row "/images/biennale-2026/finland.jpg", "/videos/biennale-2026/finland.mp4", "Jenna Sutela, *Aeolian Suite*. Павільйон Аалто (Фінляндія), Джардіні" %}
 
 ### Угорщина
 
@@ -104,7 +102,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Перша думка була про золоту лихоманку: дуже багато елементів з металу, чоловік, який сидить, обхопивши коліна, тривожний, ніби не вдалося намайнити достатньо. Друга думка — про сучасність, на яку сильно впливають золото й метали: можливо, це потворно, але як є.
 
-{% gallery "/images/biennale-2026/usa-1.jpg", "", "/images/biennale-2026/usa-3.jpg", "", "/images/biennale-2026/usa-2.jpg", "Alma Allen, *Call Me the Breeze*. Павільйон США, Джардіні" %}
+{% row "/images/biennale-2026/usa-1.jpg", "/images/biennale-2026/usa-3.jpg", "/images/biennale-2026/usa-2.jpg", "Alma Allen, *Call Me the Breeze*. Павільйон США, Джардіні" %}
 
 ### Північні країни
 
@@ -112,7 +110,8 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Мисливці на привидів, які борються не з привидами, а зі шкідниками лісу. Мати-природа лежить в оточенні кріпових сюрреалістичних тваринок. Ці напівтанцюючі фігури через свою форму виглядають сторонніми, ворожими до лісу — можливо, це представники промислового сектору.
 
-{% gallery "/images/biennale-2026/nordic-1.jpg", "", "/images/biennale-2026/nordic-3.jpg", "", "/images/biennale-2026/nordic-2.jpg", "*How Many Angels Can Dance on the Head of a Pin?* Павільйон Північних країн, Джардіні" %}
+{% row "/images/biennale-2026/nordic-1.jpg", "/images/biennale-2026/nordic-4.jpg" %}
+{% row "/images/biennale-2026/nordic-5.jpg", "/images/biennale-2026/nordic-3.jpg", "/images/biennale-2026/nordic-2.jpg", "*How Many Angels Can Dance on the Head of a Pin?* Павільйон Північних країн, Джардіні" %}
 
 ### Японія
 
@@ -126,7 +125,8 @@ Minor як щось непомітне, невидиме, але потужне 
 
 <!-- ДОПИСАТИ: «У мене…» -->
 
-{% gallery "/images/biennale-2026/japan-1.jpg", "", "/images/biennale-2026/japan-2.jpg", "Ei Arakawa-Nash, *Grass Babies, Moon Babies*. Павільйон Японії, Джардіні" %}
+{% row "/images/biennale-2026/japan-1.jpg", "/images/biennale-2026/japan-3.jpg" %}
+{% row "/images/biennale-2026/japan-5.jpg", "/images/biennale-2026/japan-4.jpg", "/images/biennale-2026/japan-2.jpg", "Ei Arakawa-Nash, *Grass Babies, Moon Babies*. Павільйон Японії, Джардіні" %}
 
 ### Канада
 
@@ -134,7 +134,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Моїм колежанкам з НАОМА точно мав би сподобатися цей павільйон, бо він присвячений ленд-арту. Загальну концепцію тут інтерпретують через роздуми про рослини, які переміщуються світом, — про латаття, що зʼявилося в Канаді разом із британцями. Про пояснення теперішнього природного ландшафту через історичні переміщення.
 
-{% gallery "/images/biennale-2026/canada-1.jpg", "", "/images/biennale-2026/canada-2.jpg", "Abbas Akhavan, *Entre chien et loup*. Павільйон Канади, Джардіні" %}
+{% row "/images/biennale-2026/canada-1.jpg", "/images/biennale-2026/canada-2.jpg", "Abbas Akhavan, *Entre chien et loup*. Павільйон Канади, Джардіні" %}
 
 ### Велика Британія
 
@@ -144,7 +144,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 *Can flies settle here* — смішна іронічна робота: про домівку вже не говориш драматично, коли розмова ведеться від імені мухи.
 
-{% gallery "/images/biennale-2026/uk-1.jpg", "", "/images/biennale-2026/uk-2.jpg", "Lubaina Himid, *Predicting History: Testing Translation*. Павільйон Великої Британії, Джардіні" %}
+{% row "/images/biennale-2026/uk-1.jpg", "/images/biennale-2026/uk-2.jpg", "Lubaina Himid, *Predicting History: Testing Translation*. Павільйон Великої Британії, Джардіні" %}
 
 ### Німеччина
 
@@ -152,7 +152,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Переїзд, інвентаризація, антиутопічний інтерʼєр.
 
-{% gallery "/images/biennale-2026/germany-1.jpg", "", "/images/biennale-2026/germany-2.jpg", "Henrike Naumann, Sung Tieu, *Ruin*. Павільйон Німеччини, Джардіні" %}
+{% row "/images/biennale-2026/germany-1.jpg", "/images/biennale-2026/germany-2.jpg", "Henrike Naumann, Sung Tieu, *Ruin*. Павільйон Німеччини, Джардіні" %}
 
 ### Уругвай
 
@@ -160,7 +160,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Красивий синій фон. Мотошолом.
 
-{% gallery "/images/biennale-2026/uruguay-1.jpg", "", "/images/biennale-2026/uruguay-3.jpg", "", "/images/biennale-2026/uruguay-2.jpg", "Margaret Whyte, *ANTIFRAGILE*. Павільйон Уругваю, Джардіні" %}
+{% row "/images/biennale-2026/uruguay-1.jpg", "/images/biennale-2026/uruguay-3.jpg", "/images/biennale-2026/uruguay-2.jpg", "Margaret Whyte, *ANTIFRAGILE*. Павільйон Уругваю, Джардіні" %}
 
 ### Данія
 
@@ -180,7 +180,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Гіперболізований фотоальбом. Почала думати про те, як багато фотографій ми продукуємо щодня. Фотографії для нас — такий собі фетиш: ми їх передивляємося, зберігаємо старі альбоми. Коли дивимося свої фото кількарічної давнини, сприймаємо себе гарнішими, ніж сьогодні. Збільшений масштаб цієї роботи провокує роздуми про це явище.
 
-{% video "/videos/biennale-2026/schneider.mp4", "Carrie Schneider, *Deep Like*. Центральна виставка, Арсенале" %}
+{% row "/images/biennale-2026/schneider-1.jpg", "/videos/biennale-2026/schneider.mp4", "/images/biennale-2026/schneider-2.jpg", "Carrie Schneider, *Deep Like*. Центральна виставка, Арсенале" %}
 
 ### Блакитні полотна з чашами
 
@@ -188,7 +188,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Сподобалась блакитна тканинна робота. Зациклена жіночність — жінки в різних іпостасях: лякаюча, ніжна, берегиня, мати. З чашами навколо — рекурсія жіночності.
 
-{% gallery "/images/biennale-2026/blue-1.jpg", "", "/images/biennale-2026/blue-2.jpg", "Центральна виставка, Арсенале" %}
+{% row "/images/biennale-2026/blue-1.jpg", "/images/biennale-2026/blue-2.jpg", "Центральна виставка, Арсенале" %}
 
 ### Kader Attia
 
@@ -196,17 +196,17 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Кімната з дзеркальними канатами. Не знаю, що це для автора, але для мене це те, як жити зараз у Києві: гострі дзеркала ніби застигли в повітрі й ось-ось на тебе обрушаться, і ти будеш увесь закривавлений. А ще думка про те, що ти можеш лізти по канату, і якийсь час усе буде окей, але якийсь період життя це лазіння може відчуватися як побите скло — хоч і прекрасне, але болюче й криваве.
 
-{% gallery "/videos/biennale-2026/attia.mp4", "", "/images/biennale-2026/attia-2.jpg", "Kader Attia, *Whisper of Traces*, 2026. Центральна виставка, Арсенале" %}
+{% row "/videos/biennale-2026/attia.mp4", "/images/biennale-2026/attia-2.jpg", "Kader Attia, *Whisper of Traces*, 2026. Центральна виставка, Арсенале" %}
 
 ### Bonnie Devine і Nick Cave
 
 Цікаво, що ця бієнале показує, наскільки живопис непопулярний медіум: в Арсеналі виставка лише живопису сприймається як щось незвичне поряд зі скульптурою та інсталяцією.
 
-{% gallery "/images/biennale-2026/devine-1.jpg", "", "/images/biennale-2026/devine-2.jpg", "Bonnie Devine, *Land in War*, 2024–2025. Центральна виставка, Арсенале" %}
+{% row "/images/biennale-2026/devine-1.jpg", "/images/biennale-2026/devine-2.jpg", "Bonnie Devine, *Land in War*, 2024–2025. Центральна виставка, Арсенале" %}
 
 Красивий колаж з використанням піддонів.
 
-{% gallery "/images/biennale-2026/cave-2.jpg", "", "/images/biennale-2026/cave-1.jpg", "Nick Cave, з циклу *Two Points in Time – At Once*. Центральна виставка, Арсенале" %}
+{% row "/images/biennale-2026/cave-2.jpg", "/images/biennale-2026/cave-1.jpg", "Nick Cave, з циклу *Two Points in Time – At Once*. Центральна виставка, Арсенале" %}
 
 ### Кімната з гаданнями
 
@@ -214,7 +214,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Кімната з гаданнями викликала роздуми про те, що є різні способи донесення думки. Іноді людям не треба «науково обґрунтована» психотерапія, а треба погадати.
 
-{% gallery "/images/biennale-2026/fortune-1.jpg", "", "/images/biennale-2026/fortune-2.jpg", "Центральна виставка, Арсенале" %}
+{% row "/images/biennale-2026/fortune-1.jpg", "/images/biennale-2026/fortune-2.jpg", "Центральна виставка, Арсенале" %}
 
 ### Alfredo Jaar
 
@@ -224,7 +224,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Повністю червона кімната, в якій зникають кольори.
 
-{% gallery "/images/biennale-2026/jaar-2.jpg", "", "/images/biennale-2026/jaar.jpg", "Alfredo Jaar, *The End of the World*. Центральна виставка, Арсенале" %}
+{% row "/images/biennale-2026/jaar.jpg", "Alfredo Jaar, *The End of the World*. Центральна виставка, Арсенале" %}
 
 ### Ізраїль
 
@@ -232,7 +232,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Нагадав чорну воду з «Дюни».
 
-{% gallery "/images/biennale-2026/israel-1.jpg", "", "/images/biennale-2026/israel-2.jpg", "", "/videos/biennale-2026/israel.mp4", "Belu-Simion Fainaru, *Rose of Nothingness*. Павільйон Ізраїлю, Арсенале" %}
+{% row "/images/biennale-2026/israel-1.jpg", "/images/biennale-2026/israel-2.jpg", "/videos/biennale-2026/israel.mp4", "Belu-Simion Fainaru, *Rose of Nothingness*. Павільйон Ізраїлю, Арсенале" %}
 
 ### ОАЕ
 
@@ -241,7 +241,7 @@ Minor як щось непомітне, невидиме, але потужне 
 Деревʼяне обличчя, як із «Гри в кальмара». Прислухання до мікрофонів.
 
 <!-- Мікрофони знято одразу після обличчя, тож, імовірно, теж ОАЕ -->
-{% gallery "/images/biennale-2026/uae.jpg", "", "/videos/biennale-2026/uae.mp4", "*Washwasha*. Павільйон ОАЕ, Арсенале" %}
+{% row "/images/biennale-2026/uae.jpg", "/videos/biennale-2026/uae.mp4", "*Washwasha*. Павільйон ОАЕ, Арсенале" %}
 
 ### Україна
 
@@ -249,7 +249,7 @@ Minor як щось непомітне, невидиме, але потужне 
 
 Сильно розчулив мене наш павільйон. Щось про впізнавання своїх контекстів у супердалекому від рідних місць середовищі. Жорсткий електронний індастріал-трек, який у мене щільно повʼязаний з Києвом. Меседж без особливих емоційних гойдалок — відчувається як повідомлення: ваші гарантії безпеки — як ось це орігамі, такі самі крихкі.
 
-{% gallery "/images/biennale-2026/ukraine-2.jpg", "", "/videos/biennale-2026/ukraine.mp4", "Жанна Кадирова, *Гарантії безпеки*. Павільйон України, Арсенале" %}
+{% row "/images/biennale-2026/ukraine-2.jpg", "/videos/biennale-2026/ukraine.mp4", "Жанна Кадирова, *Гарантії безпеки*. Павільйон України, Арсенале" %}
 
 ## Місто
 
@@ -266,7 +266,7 @@ Minor як щось непомітне, невидиме, але потужне 
 Enock Placide працює між Гаїті та Нью-Йорком. *Yelena's Garden* — це три круглі й три прямокутні полотна, двобічна панель у центрі, скляна сфера і відео. Yelena — важлива людина в житті художника. Круглі полотна — про космічне й невидиме, прямокутні — про земне, про переходи й трансформації. Найцікавіше: роботи можна переставляти. Глядач сам збирає свій «сад» і може викласти результат у соцмережі з хештегом #YelenasGarden.
 
 <!-- ДОПИСАТИ: твої враження — чи переставляла полотна? як це — жити в одному будинку з павільйоном? -->
-{% gallery "/images/biennale-2026/haiti-1.jpg", "", "/images/biennale-2026/haiti-2.jpg", "", "/videos/biennale-2026/haiti.mp4", "Enock Placide, *Yelena's Garden*. Павільйон Гаїті" %}
+{% row "/images/biennale-2026/haiti-1.jpg", "/videos/biennale-2026/haiti.mp4", "Enock Placide, *Yelena's Garden*. Павільйон Гаїті" %}
 
 ### Хорватія
 
@@ -274,7 +274,7 @@ Enock Placide працює між Гаїті та Нью-Йорком. *Yelena's
 
 Ще один випадковий палац — цього разу під охороною ЮНЕСКО, вже на другий день, після Арсенале. Не могла не побачити криваві бинти в цих шматках тканини.
 
-{% gallery "/images/biennale-2026/croatia-1.jpg", "", "/images/biennale-2026/croatia-2.jpg", "", "/images/biennale-2026/croatia-3.jpg", "Dubravka Lošić, *Compelled by Fright and Beauty*. Павільйон Хорватії" %}
+{% row "/images/biennale-2026/croatia-1.jpg", "/images/biennale-2026/croatia-2.jpg", "/images/biennale-2026/croatia-3.jpg", "Dubravka Lošić, *Compelled by Fright and Beauty*. Павільйон Хорватії" %}
 
 ## Як не вмерти: коротко
 

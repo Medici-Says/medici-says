@@ -111,13 +111,16 @@ export default function (eleventyConfig) {
   // Ряд «по ширині»: усі кадри в ряду однакової висоти й разом заповнюють
   // всю ширину колонки — без порожніх місць. Пропорції беремо з самого файлу
   // (для відео — з постера .jpg поруч).
+  // Останній аргумент, що не є шляхом (не починається з «/»), — підпис під рядом.
   eleventyConfig.addShortcode("row", (...srcs) => {
-    const items = srcs.filter((x) => x && /\//.test(x));
+    const items = srcs.filter((x) => x && /^\//.test(String(x).trim()));
+    const caption = srcs.filter((x) => x && !/^\//.test(String(x).trim())).pop() || "";
     const tiles = items.map((x) => {
       const r = aspect(x);
       return `<div class="tile" style="flex:${r} ${r} 0;aspect-ratio:${r}">${figure(x, "")}</div>`;
     });
-    return `<div class="tiles">${tiles.join("")}</div>`;
+    const cap = caption ? `<p class="tiles-caption">${inline(caption)}</p>` : "";
+    return `<div class="tiles">${tiles.join("")}</div>${cap}`;
   });
 
   eleventyConfig.addPairedShortcode("columns", (content, limg = "", lcap = "", rimg = "", rcap = "", ratio = "equal") => {
