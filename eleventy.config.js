@@ -47,6 +47,8 @@ function videoEmbed(url = "") {
 
 export default function (eleventyConfig) {
   eleventyConfig.setLibrary("md", md);
+  // Новий стиль одразу після публікації, без старого кешу
+  eleventyConfig.addGlobalData("buildTime", Date.now());
 
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
   eleventyConfig.addPassthroughCopy({ "src/videos": "videos" });

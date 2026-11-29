@@ -167,7 +167,8 @@ img, video, iframe { max-width: 100%; display: block; }
   .stories { grid-template-columns: 1fr; }
   .split, .split.wide-text, .split.wide-right { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; }
-  .body .tiles figure { flex-basis: calc((100% - 16px) / 2); }
+  .tiles { gap: 8px; }
+  .body .tiles figure { flex-basis: calc((100% - 16px) / 3); }
   .site-nav { gap: 16px; font-size: 13px; }
   .brand .says { display: none; }
   .body { font-size: 18px; }
