@@ -9,7 +9,7 @@ lead: Я закладала лише 3 години на відвідини й �
 excerpt: Двадцять національних павільйонів Джардіні й Арсенале — від арки зі сміття в Іспанії до солом'яного даху України.
 description: "Венеційська архітектурна біенале 2025: павільйони країн у Джардіні, тема Intelligens. Natural. Artificial. Collective і український павільйон на Арсенале."
 ---
-{% columns "/images/biennale/00-venice.jpg", "", "", "", "right" %}
+{% columns "/videos/biennale/404.mp4", "", "", "", "right" %}
 <!--right-->
 Я була на біенале лише в місцевих українських галереях, було складно зрозуміти який масштаб буде тут. З офіційного сайту в мене склалося враження, що це буде прямокутний павільйон з якимись роботами країн всередині. А також що це якась локальна історія, і навіть після перегляду офіційної презентації я не була готова до масштабу який мене чекав.
 
@@ -20,7 +20,9 @@ description: "Венеційська архітектурна біенале 202
 
 Ось тут [презентація](https://youtu.be/RLuU-uiTbPw).
 
-{% gallery "/images/biennale/01-curatorial.jpg", "", "/images/biennale/02-biennale.jpg", "", "/images/biennale/03-giardini.jpg", "" %}
+{% gallery "/images/biennale/01-curatorial.jpg", "", "/videos/biennale/401.mp4", "" %}
+
+{% gallery "/images/biennale/02-biennale.jpg", "", "/videos/biennale/403.mp4", "" %}
 
 Тема цьогорічного біенале — Tracing the Curatorial Process of Intelligens. Natural. Artificial. Collective [Простежуючи кураторський процес «Інтелектуалів». Природних. Штучних. Колективних.] — тобто про те, як поєднувати натуральні та штучні матеріали, а також будувати простори для колективної взаємодії спільнот.
 
@@ -40,9 +42,11 @@ description: "Венеційська архітектурна біенале 202
 
 Мені сподобалась ця арка із сміття, в неї вайб старої Іспанії але це все зроблене зі сміття, круто.
 
-{% gallery "/images/biennale/04-spain.jpg", "", "/images/biennale/05-spain-arch.jpg", "", "/images/biennale/06-spain.jpg", "" %}
+{% gallery "/videos/biennale/406.mp4", "", "/videos/biennale/407.mp4", "", "/videos/biennale/409.mp4", "" %}
 
-{% gallery "/images/biennale/07-spain.jpg", "", "/images/biennale/08-spain-materials.jpg", "" %}
+{% gallery "/videos/biennale/410.mp4", "", "/images/biennale/05-spain-arch.jpg", "", "/images/biennale/06-spain.jpg", "" %}
+
+{% gallery "/videos/biennale/413.mp4", "", "/videos/biennale/414.mp4", "", "/images/biennale/415.jpg", "" %}
 
 ### 2. Бельгія
 
@@ -50,7 +54,11 @@ description: "Венеційська архітектурна біенале 202
 
 Мене захоплює ця ідея, але я виросла в селі й знаю що там де рослини там і жучки-павучки, а ця ілюстрація виглядає дуже стерильною.
 
-{% gallery "/images/biennale/09-belgium.jpg", "", "/images/biennale/10-belgium.jpg", "", "/images/biennale/11-belgium.jpg", "" %}
+{% gallery "/videos/biennale/416.mp4", "", "/videos/biennale/417.mp4", "", "/videos/biennale/418.mp4", "" %}
+
+{% gallery "/videos/biennale/419.mp4", "", "/videos/biennale/420.mp4", "" %}
+
+{% gallery "/videos/biennale/421.mp4", "", "/videos/biennale/422.mp4", "" %}
 
 ### 3. Угорщина
 
@@ -62,15 +70,21 @@ description: "Венеційська архітектурна біенале 202
 
 Цей павільйон в моєму топі, подобаються яскраві кольори. А також кайфовий стенд з музикою зі звуків клацання мишки й інших системних налаштувань.
 
-{% gallery "/images/biennale/12-hungary.jpg", "", "/images/biennale/13-hungary.jpg", "", "/images/biennale/14-hungary.jpg", "" %}
+{% gallery "/videos/biennale/423.mp4", "", "/images/biennale/13-hungary.jpg", "", "/videos/biennale/425.mp4", "" %}
 
-{% gallery "/images/biennale/15-hungary.jpg", "", "/images/biennale/16-hungary.jpg", "" %}
+{% gallery "/videos/biennale/426.mp4", "", "/images/biennale/427.jpg", "", "/images/biennale/15-hungary.jpg", "" %}
+
+{% gallery "/videos/biennale/429.mp4", "", "/videos/biennale/430.mp4", "" %}
+
+{% gallery "/images/biennale/431.jpg", "", "/videos/biennale/432.mp4", "" %}
 
 ### 4. Сербія
 
 Проста та красивенна експозиція з ниток. Вони командою спочатку руками, потім машинно, потім знову руками звʼязали таку тканину. Після експозиції обіцяють розпустити й перевикористовувати нитки для інших задач. Така собі ілюстрація що архітектура й організація простору в цілому можуть бути тимчасовими.
 
-{% gallery "/images/biennale/17-serbia.jpg", "", "/images/biennale/18-serbia.jpg", "", "/images/biennale/19-serbia.jpg", "" %}
+{% gallery "/videos/biennale/433.mp4", "", "/videos/biennale/434.mp4", "", "/videos/biennale/435.mp4", "" %}
+
+{% gallery "/images/biennale/436.jpg", "", "/videos/biennale/437.mp4", "", "/videos/biennale/438.mp4", "" %}
 
 ### 5. Фінляндія
 
@@ -78,13 +92,17 @@ description: "Венеційська архітектурна біенале 202
 
 Але Фінляндії точно є що розповісти про менеджмент, тому приймаємо.
 
-{% gallery "/images/biennale/20-finland.jpg", "", "/images/biennale/21-finland.jpg", "" %}
+{% gallery "/images/biennale/20-finland.jpg", "", "/videos/biennale/442.mp4", "" %}
 
 ### 6. США
 
 Тераса — місце колаборації, а ще місце на периферії власного дому й публічного простору. Показали мільйон варіантів терас, ґанків, вхідних груп, фасадів. Саме цю зону на межі, теж апелювали до колективного в загальній темі біенале. Ще додали зону тераси до своєї традиційної будівлі павільйону.
 
-{% gallery "/images/biennale/22-usa.jpg", "", "/images/biennale/23-usa.jpg", "", "/images/biennale/24-usa.jpg", "" %}
+{% gallery "/images/biennale/443.jpg", "", "/images/biennale/22-usa.jpg", "", "/videos/biennale/446.mp4", "" %}
+
+{% gallery "/videos/biennale/447.mp4", "", "/videos/biennale/448.mp4", "", "/images/biennale/449.jpg", "" %}
+
+{% gallery "/images/biennale/23-usa.jpg", "", "/images/biennale/24-usa.jpg", "", "/videos/biennale/452.mp4", "" %}
 
 ### 7. Німеччина
 
@@ -92,7 +110,7 @@ Thank you for joining the call to action [Дякую що відгукнулис
 
 Ой це мій улюблений стенд! Такий масштаб 🤩 Космос що транслюється на величезну стіну, теплочутливі пристрої що реагують на глядача. Шкода що в мене було мало часу щоб все дослідити, але вразив обʼєм. Думаю вони досліджували вплив підвищення температури на планету. Але можете зупинити відео на кураторському тексті й прочитати детальніше, натомість я схопила ідею так.
 
-{% gallery "/images/biennale/25-germany.jpg", "", "/images/biennale/26-germany.jpg", "" %}
+{% gallery "/videos/biennale/454.mp4", "", "/videos/biennale/455.mp4", "" %}
 
 ### 8. Польща
 
@@ -100,15 +118,19 @@ Thank you for joining the call to action [Дякую що відгукнулис
 
 Ще ці попереджувальні таблички польською смішні мені)
 
-{% gallery "/images/biennale/27-poland.jpg", "", "/images/biennale/28-poland.jpg", "", "/images/biennale/29-poland.jpg", "" %}
+{% gallery "/videos/biennale/456.mp4", "", "/videos/biennale/457.mp4", "", "/videos/biennale/458.mp4", "" %}
 
-{% gallery "/images/biennale/30-poland.jpg", "", "/images/biennale/31-poland.jpg", "" %}
+{% gallery "/images/biennale/29-poland.jpg", "", "/images/biennale/460.jpg", "", "/images/biennale/30-poland.jpg", "" %}
+
+{% gallery "/images/biennale/31-poland.jpg", "", "/images/biennale/464.jpg", "" %}
 
 ### 9. Австрія (Відень)
 
 Старе добре «давайте будувати не человєйніки, а райони для життя» — про те що треба щоб це був не просто житловий будинок, а щоб в ньому була інфраструктура — школи, садочки, магазини, кафе, спортзали. Ну хз, це база ґрунт й фундамент сучасного урбанізму. Але напевно треба щоб це хтось нагадував, як думаєте?
 
-{% gallery "/images/biennale/32-vienna.jpg", "", "/images/biennale/33-vienna.jpg", "", "/images/biennale/34-vienna.jpg", "" %}
+{% gallery "/videos/biennale/465.mp4", "", "/videos/biennale/467.mp4", "" %}
+
+{% gallery "/images/biennale/33-vienna.jpg", "", "/videos/biennale/469.mp4", "" %}
 
 ### 10. Італія (Рим)
 
@@ -124,7 +146,9 @@ Thank you for joining the call to action [Дякую що відгукнулис
 
 Ці кувшинки на синьому фоні мед для очей.
 
-{% gallery "/images/biennale/35-venice-pavilion.jpg", "", "/images/biennale/36-venice-library.jpg", "", "/images/biennale/37-venice.jpg", "" %}
+{% gallery "/videos/biennale/472.mp4", "", "/videos/biennale/473.mp4", "", "/images/biennale/474.jpg", "" %}
+
+{% gallery "/images/biennale/37-venice.jpg", "", "/images/biennale/476.jpg", "" %}
 
 ### Спортивний бар
 
@@ -156,17 +180,19 @@ Thank you for joining the call to action [Дякую що відгукнулис
 
 Досліджували що робить дім домом. Котики однозначно є в цьому списку. (Там не дуже видно, але на тих подушках фотографії котиків)
 
-{% photo "/images/biennale/41-korea.jpg" %}
+{% video "/videos/biennale/486.mp4" %}
 
 ### 13. Румунія
 
 Human Scale. Сподобалась ця метафора — масштабувати людей. Вони розмірковували що робити з масовою забудовою, що в них залишилось багато в країні. Як зробити її персоналізованою? Як додати людину в масштаби генплану?
 
-{% gallery "/images/biennale/42-romania.jpg", "", "/images/biennale/43-romania.jpg", "" %}
-
 ### 14. Великобританія
 
 Красиві обʼємні рожеві фігури хз що означають.
+
+{% gallery "/videos/biennale/487.mp4", "", "/videos/biennale/488.mp4", "", "/videos/biennale/489.mp4", "" %}
+
+{% gallery "/images/biennale/490.jpg", "", "/videos/biennale/491.mp4", "", "/images/biennale/493.jpg", "" %}
 
 ### 15. Канада
 
@@ -180,7 +206,7 @@ Human Scale. Сподобалась ця метафора — масштабув
 
 Баланс. Між екологічністю й ефективністю, політичними силами які впливають на регуляцію взаємодії з навколишнім середовищем, готовністю до війни й потреби мирного часу. Якийсь комуністичний лозунг всередині.
 
-{% gallery "/images/biennale/44-egypt.jpg", "", "/images/biennale/45-egypt.jpg", "" %}
+{% gallery "/videos/biennale/496.mp4", "", "/videos/biennale/497.mp4", "" %}
 
 ### 18. Данія
 
@@ -190,16 +216,18 @@ Human Scale. Сподобалась ця метафора — масштабув
 
 Індустріальні мʼязи. Ефектно пробита бетонними колонами міської зупинки тойота супра. Досліджують як матеріали впливають на сприйняття простору — домашні предмети стають холодними й різкими якщо вони з бетону й сталі. Але мені подобаються ці матеріали.
 
-{% photo "/images/biennale/46-nordic.jpg" %}
+{% video "/videos/biennale/499.mp4" %}
 
 ### росія
 
-{% columns "/images/biennale/47-russia.jpg", "", "", "", "right" %}
+{% columns "/videos/biennale/500.mp4", "", "", "", "right" %}
 <!--right-->
 Я оминала цей павільйон стороною бо думала він працює і все відтягувала звинувачення Венеції в зраді. Але ні, він закритий. Побудований в 1914 році в такому рустикальному стилі. Який мав бути контекст щоб в розпалі історичних подій в цьому році будувати щось в Венеції?
 
 Також був павільйон Чехословаччини, а її вже не існує 😳
 {% endcolumns %}
+
+{% video "/videos/biennale/501.mp4" %}
 
 ### 20. Україна
 
@@ -213,6 +241,6 @@ Human Scale. Сподобалась ця метафора — масштабув
 
 Ще була АІ-версія кураторки нашого павільйону щоб задати всі питання їй.
 
-{% gallery "/images/biennale/48-ukraine.jpg", "", "/images/biennale/49-ukraine.jpg", "" %}
+{% gallery "/videos/biennale/502.mp4", "", "/images/biennale/49-ukraine.jpg", "" %}
 
 Більше почитати можна на [Суспільному](https://suspilne.media/culture/465629-pered-majbutnim-akim-bude-paviljon-ukraini-na-bienale-arhitekturi-u-venecii/).

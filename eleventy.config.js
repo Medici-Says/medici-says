@@ -26,7 +26,11 @@ const inline = (s = "") => md.renderInline(String(s));
 function figure(src, caption, cls = "") {
   if (!src) return "";
   const cap = caption ? `<figcaption>${inline(caption)}</figcaption>` : "";
-  return `<figure${cls ? ` class="${cls}"` : ""}><img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">${cap}</figure>`;
+  // Власне відео (mp4): постер — файл з тією ж назвою .jpg поруч
+  const media = /\.mp4$/i.test(src)
+    ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/i, ".jpg"))}" controls playsinline preload="none"></video>`
+    : `<img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">`;
+  return `<figure${cls ? ` class="${cls}"` : ""}>${media}${cap}</figure>`;
 }
 
 function videoEmbed(url = "") {
@@ -45,6 +49,7 @@ export default function (eleventyConfig) {
   eleventyConfig.setLibrary("md", md);
 
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "src/videos": "videos" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.ignores.add("src/admin/**");
   eleventyConfig.addPassthroughCopy({ "src/style.css": "style.css" });
@@ -77,9 +82,10 @@ export default function (eleventyConfig) {
     figure(src, caption, wide === "wide" ? "wide" : ""));
 
   // Галерея з 2–3 фото
-  eleventyConfig.addShortcode("gallery", (s1, c1, s2, c2, s3 = "", c3 = "") => {
-    const items = [[s1, c1], [s2, c2], [s3, c3]].filter(([s]) => s);
-    return `<div class="gallery" style="--n:${items.length}">${items.map(([s, c]) => figure(s, c)).join("")}</div>`;
+  eleventyConfig.addShortcode("gallery", (...args) => {
+    const items = [];
+    for (let i = 0; i < args.length; i += 2) if (args[i]) items.push([args[i], args[i + 1] || ""]);
+    return `<div class="gallery" style="--n:${Math.min(items.length, 3)}">${items.map(([s, c]) => figure(s, c)).join("")}</div>`;
   });
 
   // Дві колонки: у кожній — фото (за бажанням) і текст (за бажанням)
@@ -92,6 +98,7 @@ export default function (eleventyConfig) {
 
   // Відео з YouTube, Wistia або Vimeo
   eleventyConfig.addShortcode("video", (url, caption = "") => {
+    if (/\.mp4$/i.test(String(url).trim())) return figure(String(url).trim(), caption, "clip");
     const src = videoEmbed(url);
     if (!src) return `<p><a href="${esc(url)}">${esc(url)}</a></p>`;
     const cap = caption ? `<figcaption>${inline(caption)}</figcaption>` : "";

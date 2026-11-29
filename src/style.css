@@ -99,7 +99,9 @@ img, video, iframe { max-width: 100%; display: block; }
 .body hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
 
 .body figure { margin: 2.2em 0; }
-.body figure img { width: 100%; }
+.body figure img, .body figure > video { width: 100%; }
+.body figure > video { background: #000; }
+.body figure.clip > video { max-height: 80vh; width: auto; margin: 0 auto; }
 .body figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--muted); }
 .body figure.wide { margin-left: -120px; margin-right: -120px; }
 .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
