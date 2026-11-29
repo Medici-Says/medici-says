@@ -1,4 +1,5 @@
 import markdownIt from "markdown-it";
+import { readFileSync } from "node:fs";
 
 const md = markdownIt({ html: true, linkify: true, typographer: false, breaks: true });
 
@@ -31,6 +32,22 @@ function figure(src, caption, cls = "") {
     ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/i, ".jpg"))}" controls playsinline preload="none"></video>`
     : `<img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">`;
   return `<figure${cls ? ` class="${cls}"` : ""}>${media}${cap}</figure>`;
+}
+
+// Ширина/висота JPEG (читаємо заголовок файлу); 0.75 — якщо не вдалось
+function aspect(src = "") {
+  const file = "src" + String(src).replace(/\.mp4$/i, ".jpg");
+  try {
+    const b = readFileSync(file);
+    let i = 2;
+    while (i < b.length) {
+      const m = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m))
+        return +(b.readUInt16BE(i + 7) / b.readUInt16BE(i + 5)).toFixed(4);
+      i += 2 + len;
+    }
+  } catch {}
+  return 0.75;
 }
 
 function videoEmbed(url = "") {
@@ -91,10 +108,16 @@ export default function (eleventyConfig) {
   });
 
   // Дві колонки: у кожній — фото (за бажанням) і текст (за бажанням)
-  // Ряд однакових плиток (по 3 в лінію): фото 4:5, відео 9:16
+  // Ряд «по ширині»: усі кадри в ряду однакової висоти й разом заповнюють
+  // всю ширину колонки — без порожніх місць. Пропорції беремо з самого файлу
+  // (для відео — з постера .jpg поруч).
   eleventyConfig.addShortcode("row", (...srcs) => {
     const items = srcs.filter((x) => x && /\//.test(x));
-    return `<div class="tiles">${items.map((x) => figure(x, "")).join("")}</div>`;
+    const tiles = items.map((x) => {
+      const r = aspect(x);
+      return `<div class="tile" style="flex:${r} ${r} 0;aspect-ratio:${r}">${figure(x, "")}</div>`;
+    });
+    return `<div class="tiles">${tiles.join("")}</div>`;
   });
 
   eleventyConfig.addPairedShortcode("columns", (content, limg = "", lcap = "", rimg = "", rcap = "", ratio = "equal") => {
