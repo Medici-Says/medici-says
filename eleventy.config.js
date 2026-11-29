@@ -89,6 +89,12 @@ export default function (eleventyConfig) {
   });
 
   // Дві колонки: у кожній — фото (за бажанням) і текст (за бажанням)
+  // Ряд однакових плиток (по 3 в лінію): фото 4:5, відео 9:16
+  eleventyConfig.addShortcode("row", (...srcs) => {
+    const items = srcs.filter((x) => x && /\//.test(x));
+    return `<div class="tiles">${items.map((x) => figure(x, "")).join("")}</div>`;
+  });
+
   eleventyConfig.addPairedShortcode("columns", (content, limg = "", lcap = "", rimg = "", rcap = "", ratio = "equal") => {
     const [left = "", right = ""] = content.split("<!--right-->");
     const col = (img, cap, text) => `<div>${figure(img, cap)}${text.trim() ? md.render(text.trim()) : ""}</div>`;
