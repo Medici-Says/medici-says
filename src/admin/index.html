@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="/images/favicon-light.png" media="(prefers-color-scheme: dark)">
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
   <script>
     // Прев'ю в адмінці виглядає як сайт
     CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap");
@@ -29,7 +29,7 @@
                 h("span", {}, e.getIn(["data", "date"]))),
               h("h1", {}, e.getIn(["data", "title"])),
               e.getIn(["data", "lead"]) ? h("p", { className: "lead" }, e.getIn(["data", "lead"])) : null),
-            img && e.getIn(["data", "show_cover"]) ? h("div", { className: "hero" }, h("img", { src: img.toString() })) : null,
+            img && e.getIn(["data", "show_cover"]) ? h("div", { className: "hero" }, h("img", { src: img.url || String(img) })) : null,
             h("div", { className: "body" }, this.props.widgetFor("body"))));
       },
     });

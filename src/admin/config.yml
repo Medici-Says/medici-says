@@ -1,9 +1,7 @@
-# Налаштування адмінки Medici Says (Decap CMS)
+# Налаштування адмінки Medici Says (Sveltia CMS)
 backend:
   name: github
   repo: Medici-Says/medici-says.github.io
-  base_url: https://api.netlify.com
-  site_domain: medicisays.netlify.app
   branch: main
   commit_messages:
     create: "Нова стаття: {{slug}}"
@@ -11,9 +9,6 @@ backend:
     delete: "Видалено: {{slug}}"
     uploadMedia: "Фото: {{path}}"
     deleteMedia: "Видалено фото: {{path}}"
-
-# Дозволяє тестувати адмінку на комп'ютері (npx decap-server)
-local_backend: true
 
 locale: uk
 site_url: https://medici-says.github.io
