@@ -3,6 +3,7 @@ backend:
   name: github
   repo: Medici-Says/medici-says.github.io
   branch: main
+  auth_methods: [token]
   commit_messages:
     create: "Нова стаття: {{slug}}"
     update: "Редагування: {{slug}}"
