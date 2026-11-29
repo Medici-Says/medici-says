@@ -72,5 +72,8 @@
       <div class="legal">© {{ site.year }} Medici Says</div>
     </div>
   </footer>
+  {%- if layout == 'post.njk' %}
+  <script src="/lightbox.js?v={{ buildTime }}" defer></script>
+  {%- endif %}
 </body>
 </html>

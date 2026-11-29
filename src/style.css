@@ -189,3 +189,20 @@ img, video, iframe { max-width: 100%; display: block; }
 .body .contact-tg { margin: 18px 0 1.4em; font-family: var(--sans); font-size: 15px; font-weight: 500; }
 .body .contact-tg a { text-decoration: none; background: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 .body .contact-tg a:hover { border-bottom-color: var(--blue-ink); background: none; }
+
+/* ---------- Перегляд фото на весь екран ---------- */
+.lb-zoomable { cursor: zoom-in; }
+html.lb-open { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--paper); }
+.lb[hidden] { display: none; }
+.lb-bar { display: flex; align-items: center; gap: 24px; padding: 14px var(--gutter); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 500; }
+.lb-count { min-width: 4em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lb-nav { display: flex; gap: 20px; margin-right: auto; }
+.lb button { padding: 0 0 2px; border: 0; border-bottom: 1px solid transparent; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+.lb button:hover, .lb button:focus-visible { border-bottom-color: var(--ink); outline: none; }
+.lb-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 16px var(--gutter); touch-action: none; user-select: none; }
+.lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: zoom-in; transform-origin: center; will-change: transform; -webkit-user-drag: none; }
+.lb.zoomed .lb-img { cursor: grab; }
+.lb.zoomed .lb-img:active { cursor: grabbing; }
+.lb-cap { margin: 0; padding: 0 var(--gutter) 16px; max-width: 760px; align-self: center; text-align: center; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.lb-cap:empty, .lb.zoomed .lb-cap { display: none; }

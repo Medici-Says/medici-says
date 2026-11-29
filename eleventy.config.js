@@ -72,6 +72,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.ignores.add("src/admin/**");
   eleventyConfig.addPassthroughCopy({ "src/style.css": "style.css" });
+  eleventyConfig.addPassthroughCopy({ "src/lightbox.js": "lightbox.js" });
 
   // Українські й англійські статті — окремі колекції
   eleventyConfig.addCollection("posts", (api) =>
